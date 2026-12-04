@@ -511,6 +511,171 @@ The integrated event rates are shown in table \ref{tab:atmos-rate}
 
 \subsection{大气中微子-核素反应模拟}
 
+\subsubsection{大气中微子和核素的反应}
+
+大气中微子与核内核素的反应主要有三种，分别是与原子核的中性流（NC）过程、带点流（CC）过程，以及与核外电子的电子散射（ES）过程
+
+ES 过程是中微子与核外电子散射。对于我们讨论的所有味道的中微子，都发生 ES，电子中微子与电子散射既有 NC 过程，也有 CC 过程，其他中微子与电子散射只有 NC 过程，所以电子中微子与电子散射的截面较高。这一过程的费曼图如图 \ref{fig:feynman-es}
+\begin{equation}
+    \nu + e^- \to \nu + e^-, \quad \nu \in \{\nu_e, \bar{\nu}_e, \nu_{\mu}, \bar{\nu}_{\mu}\}
+\end{equation}
+
+\begin{figure}[!htbp]
+    \centering
+    \subfigure[各味道中微子与电子发生 NC 散射，图中 $\nu \in \{\nu_e, \bar{\nu}_e, \nu_{\mu}, \bar{\nu}_{\mu}\}$]{
+        \begin{tikzpicture}
+            \begin{feynman}
+                \vertex (i1) at (-2,  1.5) {$\nu$};
+                \vertex (i2) at (-2, -1.5) {$e^-$};
+                \vertex (v1) at (0,  0.6);
+                \vertex (v2) at (0, -0.6);
+                \vertex (f1) at (2,  1.5) {$\nu$};
+                \vertex (f2) at (2, -1.5) {$e^-$};
+                \diagram* {
+                    (i1) -- [fermion] (v1)
+                         -- [fermion] (f1),
+                    (i2) -- [fermion] (v2)
+                         -- [fermion] (f2),
+                    (v1) -- [boson, edge label=$Z^0$] (v2),
+                };
+            \end{feynman}
+        \end{tikzpicture}
+    }
+    \subfigure[电子中微子与电子发生 CC 散射]{
+        \centering
+        \begin{tikzpicture}
+            \begin{feynman}
+                \vertex (i1) at (-2,  1.5) {$\nu_e$};
+                \vertex (i2) at (-2, -1.5) {$e^-$};
+                \vertex (v1) at (-0.4, 0.6);
+                \vertex (v2) at (0.4, -0.6);
+                \vertex (f1) at (2,  1.5) {$e^-$};
+                \vertex (f2) at (2, -1.5) {$\nu_e$};
+                \diagram* {
+                    (i1) -- [fermion] (v1)
+                         -- [fermion] (f1),
+                    (i2) -- [fermion] (v2)
+                         -- [fermion] (f2),
+                    (v1) -- [boson, edge label=$W^+$] (v2),
+                };
+            \end{feynman}
+        \end{tikzpicture}
+    }
+    \caption{中微子 ES 过程费曼图，电子中微子与电子发生 NC 和 CC 散射，其他中微子与电子发生 NC 散射}
+    \label{fig:feynman-es}
+\end{figure}
+
+\paragraph{NC 过程}
+
+NC 过程是中微子与核子交换 $Z^0$ 波色子的反应过程，费曼图如图 \ref{fig:feynman-nc}，这一过程不改变中微子，也不改变强子系统的夸克组成。发生 NC 过程的入射中微子可能击中核内的中子或质子，使其成为自由核子，并留下残余核，以 \ce{{}^{16} O} 为例：
+\begin{subequations}
+    \begin{align}
+        & \nu + \ce{{}^{16} O} \to \ce{{}^{15} O} + \nu + n, & \quad \nu \in \{\nu_e, \bar{\nu}_e, \nu_{\mu}, \bar{\nu}_{\mu}\} \label{equ:nc-n} \\
+        & \nu + \ce{{}^{16} O} \to \ce{{}^{15} N} + \nu + p, & \quad \nu \in \{\nu_e, \bar{\nu}_e, \nu_{\mu}, \bar{\nu}_{\mu}\} \label{equ:nc-p}
+    \end{align}
+\end{subequations}
+
+\begin{figure}[!htb]
+    \centering
+    \begin{tikzpicture}
+        \begin{feynman}
+            \vertex (i1) at (-2,  1.5) {$\nu$};
+            \vertex (i2) at (-2, -1.5) {$N$};
+            \vertex (v1) at (0,  0.6);
+            \vertex (v2) at (0, -0.6);
+            \vertex (f1) at (2,  1.5) {$\nu$};
+            \vertex (f2) at (2, -1.5) {$N$};
+            \diagram* {
+                (i1) -- [fermion] (v1) -- [fermion] (f1),
+                (i2) -- [fermion] (v2) -- [fermion] (f2),
+                (v1) -- [boson, edge label=$Z^0$] (v2),
+            };
+        \end{feynman}
+    \end{tikzpicture}
+    \caption{中微子 NC 反应费曼图，图中 $N$ 表示核子，即中子或质子，图中 $\nu \in \{\nu_e, \bar{\nu}_e, \nu_{\mu}, \bar{\nu}_{\mu}\}$}
+    \label{fig:feynman-nc}
+\end{figure}
+
+有时，被击中的核子在脱离原子核之前，与核内其他核子相互作用，使得一次 NC 过程的中微子散射有多个核子入射。在这样的情况中，出现最多的是出射 $1 n + 1 p$
+\begin{equation}
+    \nu + \ce{{}^{16} O} \to \ce{{}^{14} N} + \nu + n + p, \quad \nu \in \{\nu_e, \bar{\nu}_e, \nu_{\mu}, \bar{\nu}_{\mu}\}
+    \label{equ:nc-np}
+\end{equation}
+
+\paragraph{CC 过程}
+
+CC 过程是中微子与核子交换 $W^{\pm}$ 波色子的反应过程，费曼图如图 \ref{fig:feynman-cc}，中微子在 CC 过程中转换为同味道的带点轻子，强子系统的夸克组成也发生变化。大部分情况下，中微子与中子发生 CC 反应，反中微子与质子发生 CC 反应：
+\begin{subequations}
+    \begin{align}
+        & \nu_l + n \to l^- + p, & \quad l \in \{e, \mu\} \label{equ:cc-n} \\
+        & \bar{\nu}_l + p \to l^+ + n, & \quad l \in \{e, \mu\}
+    \end{align}
+    \label{equ:cc}
+\end{subequations}
+
+\begin{figure}[!htbp]
+    \centering
+    \subfigure[中微子与中子的 CC 反应费曼图]{
+        \begin{tikzpicture}
+            \begin{feynman}
+                \vertex (i1) at (-2,  1.5) {$\nu_l$};
+                \vertex (i2) at (-2, -1.5) {$n$};
+                \vertex (v1) at (-0.4, 0.6);
+                \vertex (v2) at (0.4, -0.6);
+                \vertex (f1) at (2,  1.5) {$l^-$};
+                \vertex (f2) at (2, -1.5) {$p$};
+                \diagram* {
+                    (i1) -- [fermion] (v1)
+                         -- [fermion] (f1),
+                    (i2) -- [fermion] (v2)
+                         -- [fermion] (f2),
+                    (v1) -- [boson, edge label=$W^+$] (v2),
+                };
+            \end{feynman}
+        \end{tikzpicture}
+        \label{fig:feynman-cc-nu}
+    }
+    \subfigure[反中微子与质子的 CC 反应费曼图]{
+        \centering
+        \begin{tikzpicture}
+            \begin{feynman}
+                \vertex (i1) at (-2,  1.5) {$\bar{\nu}_l$};
+                \vertex (i2) at (-2, -1.5) {$p$};
+                \vertex (v1) at (-0.4, 0.6);
+                \vertex (v2) at (0.4, -0.6);
+                \vertex (f1) at (2,  1.5) {$l^+$};
+                \vertex (f2) at (2, -1.5) {$n$};
+                \diagram* {
+                    (i1) -- [fermion] (v1)
+                         -- [fermion] (f1),
+                    (i2) -- [fermion] (v2)
+                         -- [fermion] (f2),
+                    (v1) -- [boson, edge label=$W^-$] (v2),
+                };
+            \end{feynman}
+        \end{tikzpicture}
+        \label{fig:feynman-cc-nubar}
+    }
+    \caption{中微子 CC 过程费曼图，分别为中微子与中子反应、反中微子与质子反应，其中 $l \in \{e, \mu\}$}
+    \label{fig:feynman-cc}
+\end{figure}
+
+以 \ce{{}^{16} O} 核素的反应为例：
+\begin{subequations}
+    \begin{align}
+        & \nu_l + \ce{{}^{16} O} \to \ce{{}^{15} O} + l^- + p, & \quad l \in \{e, \mu\} \label{equ:cc-n-o16nue}\\
+        & \bar{\nu}_l + \ce{{}^{16} O} \to \ce{{}^{15}N} + l^+ + n, & \quad l \in \{e, \mu\}
+    \end{align}
+\end{subequations}
+
+有时，CC 反应末态产生介子，这类事例的初态可以是任一味道中微子和任一核子。此时反应前后的夸克数变化仍与 \eqref{equ:cc} 中的反应相同：
+\begin{subequations}
+    \begin{align}
+        & \nu_l + N \to l^- + N + \pi^+, & \quad l \in \{e, \mu\} , N \in \{n, p\} \label{equ:cc-n-meson} \\
+        & \bar{\nu}_l + N \to l^+ + N + \pi^-, & \quad l \in \{e, \mu\}, N \in \{n, p\}
+    \end{align}
+\end{subequations}
+
 \subsubsection{GENIE 模拟大气中微子-核素反应}
 
 本研究采用 GENIE v3.04.0 进行中微子-核素反应的模拟，GENIE 可以计算各味道中微子与各核素反应的各通道截面，并可以采样通量和截面模拟中微子-核素反应。本研究计算截面采用的 tune 为 G18\_02b\_00\_000，tune 定义了各过程采用的模型，G18 这意味着（待补充）。名称中的 b 表示 FSI（末态反应）模型采用：（待补充）。输入的通量如图 \ref{fig:atmos-e}、图 \ref{fig:atmos-mu} 所示
@@ -635,72 +800,201 @@ NC 反应末态的中微子在探测器中再发生散射的概率极低，因�
 
 这是 NC 反应，反应前一中子一质子，反应后两质子，核子数发生变化；而反应前 $u = 2 + 1 = 3$，$d = 1 + 2 = 3$，反应后 $u = 2 + 2 - 1 = 3$，$d = 1 + 1 + 1 = 3$，即夸克数守恒，反应无异常
 
-\subsubsection{大气中微子和核素的反应}
+\subsubsection{GENIE 产生的末态事例}
 
-大气中微子与核内核素的反应主要有三种，分别是与原子核的中性流（NC）过程、带点流（CC）过程，以及与核外电子的电子散射（ES）过程
+在本小节中，我们将首先讨论 GENIE 模拟产物中的 NC、CC 事例比例，然后以 $\nu_e + \ce{{}^{16} O}$ 通道为例，展开说明 GENIE 模拟结果
 
-ES 过程是中微子与核外电子散射，对于我们讨论的所有味道的中微子，都发生 ES 过程：
-\begin{equation}
-    \nu + e^- \to \nu + e^-, \quad \nu \in \{\nu_e, \bar{\nu}_e, \nu_{\mu}, \bar{\nu}_{\mu}\}
-\end{equation}
+表 \ref{tab:rcur-tot} 展示了不同味道中微子与不同核反应的 NC/CC 比例，表中不足 $100\%$ 的部分为 ES 过程，其占比不足 $1\%$
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.2}
+    \caption{不同味道中微子与不同核反应的 NC/CC 比例，表中不足 $100\%$ 的部分为 ES 过程。最后一行平均值为排除 \ce{{}^{1} H} 之后各核素的平均}
+    \label{tab:rcur-tot}
+    \begin{tabular}{cccccc}
+        \hline
+        Nuclide & Category & $\nu_e$ (\%) & $\bar{\nu}_e$ (\%) & $\nu_\mu$ (\%) & $\bar{\nu}_\mu$ (\%) \\
+        \hline
+        \ce{{}^{1}H} & \makecell{NC \\ CC} & \makecell{55.2 \\ 44.6} & \makecell{24.4 \\ 75.5} & \makecell{58.7 \\ 41.3} & \makecell{29.0 \\ 71.0} \\
+        \hline
+        \ce{{}^{6}Li} & \makecell{NC \\ CC} & \makecell{27.7 \\ 72.3} & \makecell{37.8 \\ 62.1} & \makecell{30.6 \\ 69.4} & \makecell{41.1 \\ 58.9} \\
+        \hline
+        \ce{{}^{7}Li} & \makecell{NC \\ CC} & \makecell{25.8 \\ 74.1} & \makecell{40.1 \\ 59.8} & \makecell{28.4 \\ 71.6} & \makecell{43.2 \\ 56.8} \\
+        \hline
+        \ce{{}^{12}C} & \makecell{NC \\ CC} & \makecell{28.9 \\ 70.9} & \makecell{39.7 \\ 60.1} & \makecell{31.8 \\ 68.2} & \makecell{42.7 \\ 57.3} \\
+        \hline
+        \ce{{}^{13}C} & \makecell{NC \\ CC} & \makecell{28.1 \\ 71.9} & \makecell{41.0 \\ 58.9} & \makecell{31.0 \\ 69.0} & \makecell{44.0 \\ 56.0} \\
+        \hline
+        \ce{{}^{16}O} & \makecell{NC \\ CC} & \makecell{29.2 \\ 70.7} & \makecell{40.2 \\ 59.6} & \makecell{32.1 \\ 67.9} & \makecell{43.3 \\ 56.7} \\
+        \hline
+        \ce{{}^{35}Cl} & \makecell{NC \\ CC} & \makecell{27.5 \\ 72.5} & \makecell{40.0 \\ 59.8} & \makecell{30.4 \\ 69.6} & \makecell{42.7 \\ 57.3} \\
+        \hline
+        \ce{{}^{37}Cl} & \makecell{NC \\ CC} & \makecell{26.9 \\ 73.1} & \makecell{40.5 \\ 59.3} & \makecell{29.7 \\ 70.3} & \makecell{43.6 \\ 56.4} \\
+        \hline
+        \makecell{mean \\ (except \ce{{}^{1} H})} & \makecell{NC \\ CC} & \makecell{27.7 \\ 72.2} & \makecell{39.9 \\ 59.9} & \makecell{30.6 \\ 69.4} & \makecell{43.0 \\ 57.0} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+可以看到，除 \ce{{}^{1} H} 外，对于一种中微子，它与不同核素反应的 NC / CC 占比基本相同；且每种中微子的 NC / CC 比例存在明显差异。
+
+$\nu_e$, $\nu_{\mu}$ 与 \ce{{}^{1} H} 发生末态含介子的 CC 反应，反应式如 \eqref{equ:cc-n-meson} 所示
+
+图 \ref{fig:o16nue-eknu-tot} 展示了 $\nu_e + \ce{{}^{16} O}$ 反应道 NC 过程和 CC 过程参与反应的入射中微子能量的分布
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/eknu.png}
+    \caption{$\nu_e + \ce{{}^{16} O}$ 参与反应的入射中微子能量，蓝色和红色分别表示 NC、CC 过程}
+    \label{fig:o16nue-eknu-tot}
+\end{figure}
+
+图 \ref{fig:o16nue-nptot-all} 展示了 $\nu_e + \ce{{}^{16} O}$ 反应道 NC 末态和 CC 末态可见能量的分布，图中的虚线表示 $E_{vis} = \SI{50}{\MeV}$
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/ekeff-all.png}
+    \caption{$\nu_e + \ce{{}^{16} O}$ 末态可见能量 $E_{vis}$ 分布，图中虚线表示 $E_{vis} = \SI{50}{\MeV}$}
+    \label{fig:o16nue-nptot-all}
+\end{figure}
+
+从以上两图我们可以看出：参与 CC 过程的中微子，平均入射能量比参与 NC 过程的中微子高；CC 过程的末态可见能量显著高于 NC 过程
+
+下面我们将分别展示 NC 过程和 CC 过程的特征
 
 \paragraph{NC 过程}
 
-NC 过程是中微子与核子交换 $Z^0$ 波色子的反应过程，费曼图如图 \ref{fig:feynman-nc}，这一过程不改变中微子，也不改变强子系统的夸克组成。发生 NC 过程的入射中微子可能击中核内的中子或质子，使其成为自由核子，并留下残余核，以 \ce{{}^{16} O} 为例：
-\begin{subequations}
-    \begin{align}
-        & \nu + \ce{{}^{16} O} \to \ce{{}^{15} O} + \nu + n, & \quad \nu \in \{\nu_e, \bar{\nu}_e, \nu_{\mu}, \bar{\nu}_{\mu}\} \\
-        & \nu + \ce{{}^{16} O} \to \ce{{}^{15} N} + \nu + p, & \quad \nu \in \{\nu_e, \bar{\nu}_e, \nu_{\mu}, \bar{\nu}_{\mu}\}       
-    \end{align}
-\end{subequations}
+图 \ref{fig:o16nue-nc-eknu-nptot} 展示了 $\nu_e + \ce{{}^{16} O}$ NC 末态的核子总动能与入射中微子能量的二维分布
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/eknu-nptot-nc.png}
+    \caption{$\nu_e + \ce{{}^{16} O}$ NC 末态核子总动能与入射中微子能量联合分布}
+    \label{fig:o16nue-nc-eknu-nptot}
+\end{figure}
+
+可以发现 NC 末态的核子动能随中微子能量增大的趋势不明显，尤其在 $E_{\nu} < \SI{500}{\MeV}$ 的中微子能量峰值附近，大多数事例的核子总动能保持在 \SI{50}{\MeV} 以下，这是因为中微子动能只有部分转移到核子上，入射中微子的大部分动能仍由其自身携带。核子总动能 $E_{n, p} < \SI{50}{\MeV}$ 的事例占 NC 事例的 $92.1\%$，因此我们在图 \ref{fig:o16nue-nptot-all} 中看到，大部分 NC 事例可见能量处于 $E_{vis} < \SI{50}{\MeV}$ 区间
+
+图 \ref{fig:o16nue-nc-np} 展示了 $\nu_e + \ce{{}^{16} O}$ NC 末态的中子数分布、质子数分布、它们的联合分布，以及末态中核子总数的分布。从 \ref{fig:o16nue-nc-np-joint} 可以看到，大部分 NC 末态包含一个核子，这个核子为中子或质子的概率相当，发生的反应式为 \eqref{equ:nc-n} 或 \eqref{equ:nc-p}，另有部分末态包含 $1 n + 1 p$，反应式为 \eqref{equ:nc-np}。中子分布 \ref{fig:o16nue-nc-np-n} 中的 $n == 0$ bin 即为反应 \eqref{equ:nc-p}，$n == 1$ bin 包含了反应 \eqref{equ:nc-n} 与 \eqref{equ:nc-np}；质子分布 \ref{fig:o16nue-nc-np-p} 与其非常类似
+\begin{figure}[!htb]
+    \subfigure[NC 末态事例中子数分布]{
+        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/nc/n.png}
+        \label{fig:o16nue-nc-np-n}
+    }
+    \subfigure[NC 末态事例质子数分布]{
+        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/nc/p.png}
+        \label{fig:o16nue-nc-np-p}
+    }
+    \subfigure[NC 末态事例质子数和中子数联合分布]{
+        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/nc/n-p.png}
+        \label{fig:o16nue-nc-np-joint}
+    }
+    \subfigure[NC 末态事例总核子数分布]{
+        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/nc/np.png}
+    }
+    \caption{$\nu_e + \ce{{}^{16} O}$ NC 末态的中子数分布、质子数分布、它们的联合分布，以及末态中核子总数的分布}
+    \label{fig:o16nue-nc-np}
+\end{figure}
+
+图 \ref{fig:o16nue-nc-az} 展示了 NC 末态残余核素的 A-Z 分布，图 \ref{fig:o16nue-nc-remiso}，则展示了其中末态占比最多的 10 种核素（按占比排序），可以看到，末态占比最多的核素前 3 位依次为：\ce{{}^{15} O}、\ce{{}^{15} N}、\ce{{}^{14} N}，对应了前述的反应 \eqref{equ:nc-n}, \eqref{equ:nc-p}, \eqref{equ:nc-np}
 
 \begin{figure}[!htb]
     \centering
-    \begin{tikzpicture}
-        \begin{feynman}
-            \vertex (i1) at (-2,  1.5) {$\nu_l$};
-            \vertex (i2) at (-2, -1.5) {$N$};
-            \vertex (v1) at (-0.4,  0.6);
-            \vertex (v2) at (0.4, -0.6);
-            \vertex (f1) at (2,  1.5) {$\nu_l$};
-            \vertex (f2) at (2, -1.5) {$N$};
-            \diagram* {
-                (i1) -- [fermion] (v1) -- [fermion] (f1),
-                (i2) -- [fermion] (v2) -- [fermion] (f2),
-                (v1) -- [boson, edge label=$Z^0$] (v2),
-            };
-        \end{feynman}
-    \end{tikzpicture}
-    \label{fig:feynman-nc}
-    \caption{中微子 NC 过程，图中 $N$ 表示核子，即中子或质子}
+    \subfigure[$\nu_e + \ce{{}^{16}O}$ NC 末态残余核素的 A-Z 分布]{
+        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/nc/z-a.png}
+        \label{fig:o16nue-nc-az}
+    }
+    \subfigure[$\nu_e + \ce{{}^{16}O}$ NC 占比最多的 10 种末态核素]{
+        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/nc/remiso.png}
+        \label{fig:o16nue-nc-remiso}
+        }
+    \caption{$\nu_e + \ce{{}^{16}O}$ NC 末态事例残余核素的 A-Z 分布，以及占比最多的 10 种末态核素}
 \end{figure}
 
-有时，被击中的核子在脱离原子核之前，与核内其他核子相互作用，使得一次 NC 过程的中微子散射有多个核子入射。在这样的情况中，出现最多的是出射 $1 n + 1 p$
-\begin{equation}
-    \nu + \ce{{}^{16} O} \to \ce{{}^{14} N} + \nu + n + p, \quad \nu \in \{\nu_e, \bar{\nu}_e, \nu_{\mu}, \bar{\nu}_{\mu}\}
-\end{equation}
+图 \ref{fig:o16nue-nc-npsgl-tot} 展示了 NC 末态事例的核子单粒子动能和事例核子总能量。可以看到，NC 末态中包括多个核子时，单核子的动能较低，而核子的总动能较高，因此可以看到图 \ref{fig:o16nue-nc-nptot} 中的两个峰
+\begin{figure}
+    \centering
+    \subfigure[NC 末态事例单个核子动能分布]{
+        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/nc/npsgl-num.png}
+    }
+    \subfigure[NC 末态事例核子总动能分布]{
+        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/nc/nptot-num.png}
+        \label{fig:o16nue-nc-nptot}
+    }
+    \caption{$\nu_e + \ce{{}^{16}O}$ NC 末态事例中单个核子动能分布，及事例核子总动能分布}
+    \label{fig:o16nue-nc-npsgl-tot}
+\end{figure}
 
 \paragraph{CC 过程}
 
-CC 过程是中微子与核子交换 $W^{\pm}$ 波色子的反应过程（费曼图），中微子在 CC 过程中转换为同味道的带点轻子，强子系统的夸克组成也发生变化。中微子只与中子发生
-\begin{subequations}
-    \begin{align}
-        & \nu_l + n \to l^- + p, & \quad l \in \{e, \mu\}\\
-        & \bar{\nu}_l + p \to l^+ + n, & \quad l \in \{e, \mu\}
-    \end{align}
-\end{subequations}
+图 \ref{fig:o16nue-cc-eknu-enp} 展示了 $\nu_e + \ce{{}^{16} O}$ CC 末态的电子动能与入射中微子能量的联合分布，以及末态核子总动能与入射中微子能量的联合分布。可以看到，在 CC 过程中，入射中微子的大部分能量都传递给了末态电子，而 CC 过程中入射的核子，其动能也高于 NC 过程（图 \ref{fig:o16nue-nc-eknu-nptot}）
+\begin{figure}
+    \centering
+    \subfigure[CC 末态电子动能与入射中微子能量联合分布]{
+        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/eknu-etot.png}
+    }
+    \subfigure[CC 末态核子总动能与入射中微子能量联合分布]{
+        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/eknu-nptot-cc.png}
+    }
+    \caption{$\nu_e + \ce{{}^{16} O}$ CC 末态电子动能、核子总动能与中微子能量的联合分布}
+    \label{fig:o16nue-cc-eknu-enp}
+\end{figure}
 
-以 \ce{{}^{16} O} 核素的反应为例：
-\begin{subequations}
-    \begin{align}
-        & \nu_l + \ce{{}^{16} O} \to l^- + p, & \quad l \in \{e, \mu\}\\
-        & \bar{\nu}_l + p \to l^+ + n, & \quad l \in \{e, \mu\}
-    \end{align}
-\end{subequations}
+图 \ref{fig:o16nue-cc-np} 展示了 $\nu_e + \ce{{}^{16} O}$ CC 末态的中子数分布、质子数分布、它们的联合分布，以及末态核子总数的分布。可见大多数事例发生 \eqref{equ:cc-n}，末态质子数 $n_p \ge 1$，图 \ref{fig:o16nue-cc-np-p} 中 $n_p = 0$ 的 bin 也有少量事例，则是发生 \eqref{equ:cc-n-meson}，且命中核子为中子
+\begin{figure}[!htb]
+    \subfigure[NC 末态事例中子数分布]{
+        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/cc/n.png}
+    }
+    \subfigure[NC 末态事例质子数分布]{
+        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/cc/p.png}
+        \label{fig:o16nue-cc-np-p}
+    }
+    \subfigure[NC 末态事例质子数和中子数联合分布]{
+        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/cc/n-p.png}
+    }
+    \subfigure[NC 末态事例总核子数分布]{
+        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/cc/np.png}
+    }
+    \caption{$\nu_e + \ce{{}^{16} O}$ CC 末态的中子数分布、质子数分布、它们的联合分布，以及末态中核子总数的分布}
+    \label{fig:o16nue-cc-np}
+\end{figure}
+
+图 \ref{fig:o16nue-cc-remiso} 展示了末态占比最多的 10 种核素，末态占比最多的 3 种核素为 \ce{{}^{15} O}、\ce{{}^{14} N}、\ce{{}^{14} O}，最多的 \ce{{}^{15} O} 对应反应 \eqref{equ:cc-n-o16nue}，后两者则是末态质子在末态核 \ce{{}^{15} O} 种撞出了 1 个质子或 1 个中子
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/cc/remiso.png}
+    \caption{$\nu_e + \ce{{}^{16}O}$ CC 末态中占比最多的 10 种核素}
+    \label{fig:o16nue-cc-remiso}
+\end{figure}
+
+图 \ref{fig:o16nue-cc-hrtot} 展示了 CC 末态事例的质子单粒子动能分布和事例强子总动能分布
+\begin{figure}[!htb]
+    \centering
+    \subfigure[CC 末态事例质子单粒子动能分布]{
+        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/cc/psgl.png}
+        \label{fig:o16nue-cc-psgl}
+    }
+    \subfigure[CC 末态事例强子总动能分布，在这些事例中强子包括中子、质子、$\pi$ 介子]{
+        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/cc/hrtot.png}
+        \label{fig:o16nue-cc-hr}
+    }
+    \caption{$\nu_e + \ce{{}^{16}O}$ CC 末态中质子单粒子动能分布及强子总动能分布，图中粉色强调了 \eqref{equ:cc-n-o16nue} 展示的末态}
+    \label{fig:o16nue-cc-hrtot}
+\end{figure}
+
+图 \ref{fig:o16nue-cc-psgl} 展现了末态质子的单粒子动能，可以看到在发生反应 \eqref{equ:cc-n-o16nue} 时，质子动能在 $\sim \SI{25}{MeV}$ 以下截断，这是因为在相对论费米气体模型（RFG）中，假设原子核内的核子占据费米动量 $k_F$ 以下的量子态，如果末态质子落入已被占据的核子量子态，反应就会被泡利阻塞，故在 RFG 中：
+\begin{equation}
+    |p^p| > k_F^P
+\end{equation}
+
+对于 \ce{{}^{16} O}，质子费米动量 $k_F^P = \SI{225}{\MeV / c}$ \cite{benhar_total_2007,moniz_nuclear_1971}，故可以计算得到
+\begin{equation}
+    E_k^P > \sqrt{[k_F^P(\ce{{}^{16} O})]^2 + m_p^2} - m_p = \SI{26.60}{\MeV}
+\end{equation}
+
+这与我们在图 \ref{fig:o16nue-cc-psgl} 中观察到的截断符合。而在图中的其他情况中，质子将其动能传递给另一个质子或其他核子，质子的动能则可以更低
+
+在图 \ref{fig:o16nue-cc-hr} 中我们观察到，强子总动能也有一个类似的截断，这是因为发生 \eqref{equ:cc-n} 或 \eqref{equ:cc-n-meson}，被击中且参与反应的末态核子能量都应满足 $E_{k} > \SI{26.60}{\MeV}$，而末态中的其他自由强子动量都来自这个参与反应的末态核子，故它们的总动能满足 $\sum_{hadron}{E_{k}} > \SI{26.60}{\MeV}$
 
 \subsubsection{预判选和预判选后的末态事例}
-
-\subsubsection{产生子小结}
 
 \paragraph{所有通道统计}
 
