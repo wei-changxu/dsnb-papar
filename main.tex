@@ -302,7 +302,7 @@ $t_{event}$ 表示事例开始的时间，$t_{transit}$ 表示渡越时间，在
 
 首先，我们从 PE 的时间真值中构造展宽的光子时间：$t_{photon}^{smeared} = t_{photon} - (t_{transit} - \bar{t}_{transit})$，其中 $t_{photon}$ 为光子产生的真实时间，$t_{transit}$ 为 PMT 渡越时间，其均值 $\bar{t}_{photon} = \SI{20}{\nano\second}$
 
-对真值中的展宽光子时间，我们应用式 \ref{equ:cs-fit} 进行最大似然拟合，得到对真值光子时间的拟合结果，如图 \ref{fig:cs-truth}
+对真值中的展宽光子时间，我们应用式 \eqref{equ:cs-fit} 进行最大似然拟合，得到对真值光子时间的拟合结果，如图 \ref{fig:cs-truth}
 
 \begin{figure}[!htb]
     \centering
@@ -313,7 +313,7 @@ $t_{event}$ 表示事例开始的时间，$t_{transit}$ 表示渡越时间，在
 
 我们发现，在对真值光子时间的拟合中：当事例中有切伦科夫光时，CPE 重建结果普遍偏小，经过调查，这些实例中 CPE 大多被重建到 0；当事例中没有切伦科夫光时，CPE 重建结果则与实际情况比较相符。也就是说，无论事例中实际上有无切伦科夫光，对真值光子时间的拟合都倾向于得到无切伦科夫光的结果
 
-\SI{25}{\MeV} 中子的真值光子时间分布，如图 \ref{fig:neutron-tpho-truth}，可以解释这个结果：虽然电子产生切伦科夫光的时间很快，但是高能中子在探测器中散射电子需要经过与 \ce{^{16} O} 的非弹性散射、末态核素退激发、$\gamma$ 康普顿散射，整体时间较长（\SI{10}{\nano\second} 量级），因此电子产生时间主导切伦科夫光光子时间，使其偏离 \SI{0}{\nano\second}。所以，中子的光子时间分布中，没有 \SI{0}{\nano\second} 的切伦科夫光峰值，导致式 \ref{equ:chev-tpho} 无法拟合到切伦科夫光 PE
+\SI{25}{\MeV} 中子的真值光子时间分布，如图 \ref{fig:neutron-tpho-truth}，可以解释这个结果：虽然电子产生切伦科夫光的时间很快，但是高能中子在探测器中散射电子需要经过与 \ce{^{16} O} 的非弹性散射、末态核素退激发、$\gamma$ 康普顿散射，整体时间较长（\SI{10}{\nano\second} 量级），因此电子产生时间主导切伦科夫光光子时间，使其偏离 \SI{0}{\nano\second}。所以，中子的光子时间分布中，没有 \SI{0}{\nano\second} 的切伦科夫光峰值，导致式 \eqref{equ:chev-tpho} 无法拟合到切伦科夫光 PE
 
 \begin{figure}
     \centering
@@ -1311,7 +1311,7 @@ Fitting goodness is evaluated to quantify how a prompt event is similar to an el
 
 The fitting goodness can be interpreted as the residuals between the observed and expected bin counts $n_i$ and $\nu_i$. The latter are predicted given the fitting result: $\nu_i = \nu_i(\vec{\theta})$.
 
-$\nu(i, t^{res} | \vec{\theta})$, the expected PE number in the i-th PMT and at time $t$, is to be determined. Based on the likelihood function (\ref{equ:likelihood-time}), it is obtained as follows:
+$\nu(i, t^{res} | \vec{\theta})$, the expected PE number in the i-th PMT and at time $t$, is to be determined. Based on the likelihood function (\eqref{equ:likelihood-time}), it is obtained as follows:
 
 \begin{equation}
   \nu(i, t^{res} | \vec{\theta}) = n_i^{exp} \sum{\frac{n_i^{type}}{n_i^{exp}} f^{type} (t^{res})}  
@@ -1352,7 +1352,7 @@ The goodness $\chi^2$ is then calculated with $n, \nu$:
 
 Only when $n_i \neq 0$, the NDF is counted, and the $\chi_P^2$ is accumulated.
 
-With (\ref{equ:chi2}), the fitting goodness of each prompt event is obtained. For DSNB prompt events and atomspheric-neutrino prompt events, $\chi_P^2-E_k$ distributions are plotted and compared, as shown in figure \ref{fig:sel-goodness}. We remove events with prompt $(\chi_P^2, E_k)$ outside the red-line parallelogram.
+With (\eqref{equ:chi2}), the fitting goodness of each prompt event is obtained. For DSNB prompt events and atomspheric-neutrino prompt events, $\chi_P^2-E_k$ distributions are plotted and compared, as shown in figure \ref{fig:sel-goodness}. We remove events with prompt $(\chi_P^2, E_k)$ outside the red-line parallelogram.
 
 \begin{figure}[!htb]
     \centering
@@ -1378,13 +1378,13 @@ With (\ref{equ:chi2}), the fitting goodness of each prompt event is obtained. Fo
 
 下面展示了几个 goodness 的计算方法
 \begin{enumerate}
-    \item （错误）计算 PE 时空分布的期望值 $\nu_{ij}$ ，统计测量值 $n_{ij}$，按 (\ref{equ:chi2}) 计算 $\chi^2_P$。分 bin $80 \times 68$，$80$ 表示 $t^{res} \in [200, 400] \si{\nano\second}$，每 bin 宽度 $\SI{2.5}{\nano\second}$。$68$ 表示 6444 支 PMT，分入 68 区间。计算 $\chi^2_P$ 时 $n_{ij}=0$ 的 bin 不计入计算。
+    \item （错误）计算 PE 时空分布的期望值 $\nu_{ij}$ ，统计测量值 $n_{ij}$，按 (\eqref{equ:chi2}) 计算 $\chi^2_P$。分 bin $80 \times 68$，$80$ 表示 $t^{res} \in [200, 400] \si{\nano\second}$，每 bin 宽度 $\SI{2.5}{\nano\second}$。$68$ 表示 6444 支 PMT，分入 68 区间。计算 $\chi^2_P$ 时 $n_{ij}=0$ 的 bin 不计入计算。
       
-    \item 计算 PE 时空分布的期望值 $\nu_{ij}$ ，统计测量值 $n_{ij}$，按 (\ref{equ:chi2}) 计算 $\chi^2_P$。分 bin $80 \times 68$，$80$ 表示 $t^{res} \in [200, 400] \si{\nano\second}$，每 bin 宽度 $\SI{2.5}{\nano\second}$。$68$ 表示 6444 支 PMT，分入 68 区间。$\mathrm{NDF} = 80 \times 68 - 7 - 1 = 5432$
+    \item 计算 PE 时空分布的期望值 $\nu_{ij}$ ，统计测量值 $n_{ij}$，按 (\eqref{equ:chi2}) 计算 $\chi^2_P$。分 bin $80 \times 68$，$80$ 表示 $t^{res} \in [200, 400] \si{\nano\second}$，每 bin 宽度 $\SI{2.5}{\nano\second}$。$68$ 表示 6444 支 PMT，分入 68 区间。$\mathrm{NDF} = 80 \times 68 - 7 - 1 = 5432$
     
-    \item 计算 PE 时空分布的期望值 $\nu_{ij}$ ，统计测量值 $n_{ij}$，按 (\ref{equ:chi2}) 计算 $\chi^2_P$。分 bin $200 \times 6444$，$200$ 表示 $t^{res} \in [200, 400] \si{\nano\second}$，每 bin 宽度 $\SI{1}{\nano\second}$。$6444$ 表示 6444 支 PMT。 $\mathrm{NDF} = 200 \times 6444 - 7 - 1 = 1288792$
+    \item 计算 PE 时空分布的期望值 $\nu_{ij}$ ，统计测量值 $n_{ij}$，按 (\eqref{equ:chi2}) 计算 $\chi^2_P$。分 bin $200 \times 6444$，$200$ 表示 $t^{res} \in [200, 400] \si{\nano\second}$，每 bin 宽度 $\SI{1}{\nano\second}$。$6444$ 表示 6444 支 PMT。 $\mathrm{NDF} = 200 \times 6444 - 7 - 1 = 1288792$
 
-    \item 直接代入拟合结果，计算似然函数的负对数，$- \ln{f(n_i^{obs}, t_{ij} | \vec{\theta})}$，似然函数如式 (\ref{equ:likelihood})
+    \item 直接代入拟合结果，计算似然函数的负对数，$- \ln{f(n_i^{obs}, t_{ij} | \vec{\theta})}$，似然函数如式 (\eqref{equ:likelihood})
 \end{enumerate}
 
 \begin{figure}[!htb]
@@ -1635,7 +1635,7 @@ After all the cuts are applied, the DSNB even rate remains $1.68 (\SI{20}{\kilo\
 
 \subsubsection{问题描述}
 
-我们基于电子模型重建事例顶点 $(E, t_0, \vec{x}, \vec{d})$，也基于电子模型重建 SPE、CPE \ref{equ:nc-recon}。
+我们基于电子模型重建事例顶点 $(E, t_0, \vec{x}, \vec{d})$，也基于电子模型重建 SPE、CPE \eqref{equ:nc-recon}。
 
 假设有一我们不知道粒子类型的事例，只要这个事例的重建较好，我们就可以认为这个事例是类似电子的。因此这个事例的切伦科夫光、闪烁光的比例也应该和电子接近
 
