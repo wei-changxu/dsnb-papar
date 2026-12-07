@@ -714,13 +714,6 @@ CC 过程是中微子与核子交换 $W^{\pm}$ 波色子的反应过程，费曼
 
 GENIE 模拟得到的结果为 ROOT 格式，我们对其进行转换，形成 HEPEVT 格式产生子，以便后续作为 Geant4 产生子，模拟大气中微子本底
 
-为提高 Geant4 模拟效率，我们从 GENIE 模拟的本底事例中，只保留那些可能影响 DSNB 探测的事例，鉴于探测 DSNB 的能量窗口 $[10, 30] \si{\MeV}$，我们保守地采用 $E_{vis} \le \SI{50}{\MeV}$ 作为挑选 GENIE 末态的标准。根据核子和核素在闪烁体中的淬灭效应，可见能量定义为：
-\begin{equation}
-    E_{vis} = E_k (\gamma, e^{\pm}, \mu^{\pm}) + E_k (\pi^{0, \pm}) + 0.1 \times E_k (n, p) + 0.1 \times E_k (\ce{{^A_Z} N})
-\end{equation}
-
-NC 反应末态的中微子在探测器中再发生散射的概率极低，因此我们不将其计入可见能量
-
 \subsubsection{模拟中遇到的问题}
 
 这一部分主要记录我们在 GENIE 模拟中微子-核素反应、生成 HEPEVT 格式产生子过程中遇到的问题，以及解决方法，问题大多是在与骆文泰的产生子进行对比的过程中发现的。
@@ -849,15 +842,7 @@ $\nu_e$, $\nu_{\mu}$ 与 \ce{{}^{1} H} 发生末态含介子的 CC 反应，反�
     \label{fig:o16nue-eknu-tot}
 \end{figure}
 
-图 \ref{fig:o16nue-nptot-all} 展示了 $\nu_e + \ce{{}^{16} O}$ 反应道 NC 末态和 CC 末态可见能量的分布，图中的虚线表示 $E_{vis} = \SI{50}{\MeV}$
-\begin{figure}[!htb]
-    \centering
-    \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/ekeff-all.png}
-    \caption{$\nu_e + \ce{{}^{16} O}$ 末态可见能量 $E_{vis}$ 分布，图中虚线表示 $E_{vis} = \SI{50}{\MeV}$}
-    \label{fig:o16nue-nptot-all}
-\end{figure}
-
-从以上两图我们可以看出：参与 CC 过程的中微子，平均入射能量比参与 NC 过程的中微子高；CC 过程的末态可见能量显著高于 NC 过程
+从上图我们可以看出：参与 CC 过程的中微子有最低能量阈值，且平均入射能量比参与 NC 过程的中微子高
 
 下面我们将分别展示 NC 过程和 CC 过程的特征
 
@@ -871,10 +856,11 @@ $\nu_e$, $\nu_{\mu}$ 与 \ce{{}^{1} H} 发生末态含介子的 CC 反应，反�
     \label{fig:o16nue-nc-eknu-nptot}
 \end{figure}
 
-可以发现 NC 末态的核子动能随中微子能量增大的趋势不明显，尤其在 $E_{\nu} < \SI{500}{\MeV}$ 的中微子能量峰值附近，大多数事例的核子总动能保持在 \SI{50}{\MeV} 以下，这是因为中微子动能只有部分转移到核子上，入射中微子的大部分动能仍由其自身携带。核子总动能 $E_{n, p} < \SI{50}{\MeV}$ 的事例占 NC 事例的 $92.1\%$，因此我们在图 \ref{fig:o16nue-nptot-all} 中看到，大部分 NC 事例可见能量处于 $E_{vis} < \SI{50}{\MeV}$ 区间
+可以发现 NC 末态的核子动能随中微子能量增大的趋势不明显，尤其在 $E_{\nu} < \SI{500}{\MeV}$ 的中微子能量峰值附近，大多数事例的核子总动能保持在 \SI{50}{\MeV} 以下，这是因为中微子动能只有部分转移到核子上，入射中微子的大部分动能仍由其自身携带。核子总动能 $E_{n, p} < \SI{500}{\MeV}$ 的事例占 NC 事例的 $92.1\%$。% 因此我们在图 \ref{fig:o16nue-nptot-all} 中看到，大部分 NC 事例可见能量处于 $E_{vis} < \SI{50}{\MeV}$ 区间
 
 图 \ref{fig:o16nue-nc-np} 展示了 $\nu_e + \ce{{}^{16} O}$ NC 末态的中子数分布、质子数分布、它们的联合分布，以及末态中核子总数的分布。从 \ref{fig:o16nue-nc-np-joint} 可以看到，大部分 NC 末态包含一个核子，这个核子为中子或质子的概率相当，发生的反应式为 \eqref{equ:nc-n} 或 \eqref{equ:nc-p}，另有部分末态包含 $1 n + 1 p$，反应式为 \eqref{equ:nc-np}。中子分布 \ref{fig:o16nue-nc-np-n} 中的 $n == 0$ bin 即为反应 \eqref{equ:nc-p}，$n == 1$ bin 包含了反应 \eqref{equ:nc-n} 与 \eqref{equ:nc-np}；质子分布 \ref{fig:o16nue-nc-np-p} 与其非常类似
 \begin{figure}[!htb]
+    \centering
     \subfigure[NC 末态事例中子数分布]{
         \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/nc/n.png}
         \label{fig:o16nue-nc-np-n}
@@ -909,8 +895,22 @@ $\nu_e$, $\nu_{\mu}$ 与 \ce{{}^{1} H} 发生末态含介子的 CC 反应，反�
     \caption{$\nu_e + \ce{{}^{16}O}$ NC 末态事例残余核素的 A-Z 分布，以及占比最多的 10 种末态核素}
 \end{figure}
 
-图 \ref{fig:o16nue-nc-npsgl-tot} 展示了 NC 末态事例的核子单粒子动能和事例核子总能量。可以看到，NC 末态中包括多个核子时，单核子的动能较低，而核子的总动能较高，因此可以看到图 \ref{fig:o16nue-nc-nptot} 中的两个峰
-\begin{figure}
+图 \ref{fig:o16nue-nc-nsgl-tot} 展示了 NC 末态事例的中子单粒子动能和事例核子总能量。可以看到，NC 末态中包括多个中子时，单中子的动能较低，而中子的总动能较高
+\begin{figure}[!htb]
+    \centering
+    \subfigure[NC 末态事例中子单粒子动能分布]{
+        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/nc/nsgl-num.png}
+    }
+    \subfigure[NC 末态事例中子总动能分布，即每个事例中的中子的动能之和（末态无中子的事例不在图中）]{
+        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/nc/ntot-num.png}
+        \label{fig:o16nue-nc-ntot}
+    }
+    \caption{$\nu_e + \ce{{}^{16}O}$ NC 末态事例中单个中子动能分布，及事例中子总动能分布}
+    \label{fig:o16nue-nc-nsgl-tot}
+\end{figure}
+
+图 \ref{fig:o16nue-nc-npsgl-tot} 同理。可以明显看到图 \ref{fig:o16nue-nc-nptot} 中的两个峰，分别是末态一个核子的总动能峰和多个核子的总动能峰
+\begin{figure}[!htb]
     \centering
     \subfigure[NC 末态事例单个核子动能分布]{
         \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/nc/npsgl-num.png}
@@ -996,6 +996,55 @@ $\nu_e$, $\nu_{\mu}$ 与 \ce{{}^{1} H} 发生末态含介子的 CC 反应，反�
 
 \subsubsection{预判选和预判选后的末态事例}
 
+为提高 Geant4 模拟效率，我们从 GENIE 模拟的本底事例中，只保留那些可能影响 DSNB 探测的事例，鉴于探测 DSNB 的快信号能量窗口 $E_{prompt} \in [10, 30] \si{\MeV}$，我们保守地采用可见能量 $E_{vis} \le \SI{50}{\MeV}$ 作为挑选 GENIE 末态的标准
+
+这里可见能量用于衡量事例中的粒子在闪烁体中发光能力，即对于某个粒子，它在闪烁体发出的光相当于多少动能的电子。根据 birks' law，不同粒子在闪烁体中的发光存在淬灭效应：
+\begin{equation}
+    \frac{\mathrm{d}L}{\mathrm{d}x} = \frac{S \frac{\mathrm{d}E}{\mathrm{d}x}}{1 + k_B \frac{\mathrm{d}E}{\mathrm{d}x}}
+\end{equation}
+
+\begin{equation}
+    \frac{\mathrm{d}L}{\mathrm{d}E} = \frac{S}{1 + k_B \frac{\mathrm{d}E}{\mathrm{d}x}}
+    \label{equ:birks}
+\end{equation}
+
+其中 $L$ 表示闪烁光光产额，$E$ 表示粒子在闪烁体中沉积的能量，$S$ 表示未发生淬灭时的光产额，$k_B$ 为 birks 常数，$x$ 为粒子传播距离
+
+根据 \eqref{equ:birks}，在沉积能量相同的情况下，$\frac{\mathrm{d}E}{\mathrm{d}x}$ 越大，发出的闪烁光越少。而 $\frac{\mathrm{d}E}{\mathrm{d}x}$ 由 Bethe-Bloch 公式描述：
+\begin{equation}
+    -\left<\frac{\mathrm{d}E}{\mathrm{d}x}\right> = K \rho \frac{Z}{A} \frac{z^2}{\beta^2} \left[\frac12 \ln \frac{2 m_e c^2 \beta^2 \gamma^2 T_{max}}{I^2} - \beta^2 - \frac{\delta}{2}\right] \propto \frac{z^2}{\beta^2}
+\end{equation}
+
+其中 $z$ 为入射粒子电荷数，$\beta$ 表示粒子速度。对于同动能的电子和质子，显然
+\begin{equation}
+    \begin{aligned}
+        m_p & \gg m_e \\
+        \Rightarrow \beta_p & \ll \beta_e \\
+        \Rightarrow \left|\frac{\mathrm{d}E}{\mathrm{d}x}\right|_p & \gg \left|\frac{\mathrm{d}E}{\mathrm{d}x}\right|_e \\
+        \Rightarrow L_p & \ll L_e
+    \end{aligned}
+\end{equation}
+
+而中子本身不带电，不在闪烁体中直接沉积能量发光，只通过散射产物质子沉积能量发光，故同动能的中子发光产额低于质子，故有 $L_n < L_p \ll L_e$
+
+我们保守估计，对于中子、质子和原子核，其可见能量为电子的 $\frac{1}{10}$（保守估计指将中子、质子可见能量评估得比真实值更低，这样原本满足 $E_{vis} \le \SI{50}{\MeV}$ 的事例必然通过预判选），故将可见能量定义为：
+\begin{equation}
+    E_{vis} = E_k (\gamma, e^{\pm}, \mu^{\pm}) + E_k (\pi^{0, \pm}) + \frac{1}{10} E_k (n, p) + \frac{1}{10} E_k (\ce{{^A_Z} N})
+    \label{equ:e-vis}
+\end{equation}
+
+NC 反应末态的中微子在探测器中再发生散射的概率极低，因此我们不将其计入可见能量
+
+图 \ref{fig:o16nue-nptot-all} 展示了 $\nu_e + \ce{{}^{16} O}$ 反应道 NC 末态和 CC 末态可见能量的分布，图中的虚线表示 $E_{vis} = \SI{50}{\MeV}$。从图中可见，这一反应道 NC 末态的可见能量显著低于 CC 末态，其一是因为 NC 末态产物多为中子、质子，在 \eqref{equ:e-vis} 中我们给中子、质子乘上了较小的系数；其二对比图 \ref{fig:o16nue-nc-eknu-nptot} 与图 \ref{fig:o16nue-cc-eknu-enp} 可以发现，NC 末态的粒子动能本身就低于 CC 末态
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/ekeff-all.png}
+    \caption{$\nu_e + \ce{{}^{16} O}$ 末态可见能量 $E_{vis}$ 分布，图中虚线表示 $E_{vis} = \SI{50}{\MeV}$}
+    \label{fig:o16nue-nptot-all}
+\end{figure}
+
+故按我们的预判选条件，可以预见留下的事例多为 NC 事例，CC 事例只占少部分
+
 \paragraph{所有通道统计}
 
 这一部分统计 4 种中微子 + 8 种核素反应的末态情况，本部分统计的是已经经过 $E_{vis} < \SI{50}{\MeV}$ 筛选的事例
@@ -1008,7 +1057,7 @@ $\nu_e$, $\nu_{\mu}$ 与 \ce{{}^{1} H} 发生末态含介子的 CC 反应，反�
     \centering
     \small
     \renewcommand{\arraystretch}{1.2}
-    \caption{不同味道中微子与不同核反应的反应流比例，不足 $100\%$ 的比例为电子散射}
+    \caption{不同味道中微子与不同核反应，经过 $E_{vis} < \SI{50}{\MeV}$ 预判选的末态反应流比例，不足 $100\%$ 的比例为电子散射}
     \label{tab:ratios-current}
     \begin{tabular}{llcccc}
         \hline
@@ -1033,7 +1082,7 @@ $\nu_e$, $\nu_{\mu}$ 与 \ce{{}^{1} H} 发生末态含介子的 CC 反应，反�
     \end{tabular}
 \end{table}
 
-表 \ref{tab:ratios-n} 展示了同味道中微子与不同核反应的末态中子多重数分布。可以看到，中子多重数分布主要在不同核素之间有差异，同一核素与不同味道中微子反应的末态中子多重数并无显著差别，这可以归因于前文提到的 NC 末态占主导。
+表 \ref{tab:ratios-n} 展示了 NC 末态不同味道中微子与不同核反应的末态中子多重数分布。可以看到，中子多重数分布主要在不同核素之间有差异，同一核素与不同味道中微子反应的末态中子多重数并无显著差别，这可以归因于前文提到的 NC 末态占主导。
 
 对于不同核素，末态存在 1 中子的事例略多于末态无中子的事例，且末态存在多个中子的事例比例随核素质量的增加而增加
 
@@ -1041,27 +1090,29 @@ $\nu_e$, $\nu_{\mu}$ 与 \ce{{}^{1} H} 发生末态含介子的 CC 反应，反�
     \centering
     \small
     \renewcommand{\arraystretch}{1.2}
-    \caption{不同味道中微子与不同核反应的末态中子多重数分布}
+    \caption{不同味道中微子与不同核反应，经过 $E_{vis} < \SI{50}{\MeV}$ 预判选的 NC 末态中子多重数分布}
     \label{tab:ratios-n}
     \begin{tabular}{llcccc}
         \hline
         Nuclide & Category & $\nu_e$ (\%) & $\bar{\nu}_e$ (\%) & $\nu_\mu$ (\%) & $\bar{\nu}_\mu$ (\%) \\
         \hline
-        \ce{{}^{1}H} & \makecell{$n=0$ \\ $n=1$ \\ $n\geq 2$} & \makecell{99.8 \\ 0.2 \\ 0.0} & \makecell{89.7 \\ 10.3 \\ 0.0} & \makecell{99.8 \\ 0.2 \\ 0.0} & \makecell{83.6 \\ 16.4 \\ 0.0} \\
+        \ce{{}^{1}H} & \makecell{$n=0$ \\ $n=1$ \\ $n\geq 2$} & \makecell{99.8 \\ 0.2 \\ 0.0} & \makecell{99.7 \\ 0.3 \\ 0.0} & \makecell{99.8 \\ 0.2 \\ 0.0} & \makecell{99.7 \\ 0.3 \\ 0.0} \\
         \hline
-        \ce{{}^{6}Li} & \makecell{$n=0$ \\ $n=1$ \\ $n\geq 2$} & \makecell{42.8 \\ 48.8 \\ 8.4} & \makecell{46.3 \\ 46.0 \\ 7.7} & \makecell{45.6 \\ 46.4 \\ 8.1} & \makecell{43.9 \\ 47.1 \\ 9.1} \\
+        \ce{{}^{6}Li} & \makecell{$n=0$ \\ $n=1$ \\ $n\geq 2$} & \makecell{42.4 \\ 49.1 \\ 8.4} & \makecell{46.7 \\ 45.8 \\ 7.5} & \makecell{42.8 \\ 48.8 \\ 8.4} & \makecell{46.5 \\ 46.1 \\ 7.4} \\
         \hline
-        \ce{{}^{7}Li} & \makecell{$n=0$ \\ $n=1$ \\ $n\geq 2$} & \makecell{35.4 \\ 51.8 \\ 12.8} & \makecell{38.3 \\ 49.5 \\ 12.2} & \makecell{37.9 \\ 49.3 \\ 12.7} & \makecell{36.7 \\ 50.0 \\ 13.3} \\
+        \ce{{}^{7}Li} & \makecell{$n=0$ \\ $n=1$ \\ $n\geq 2$} & \makecell{34.9 \\ 52.2 \\ 12.9} & \makecell{38.5 \\ 49.4 \\ 12.0} & \makecell{34.9 \\ 52.0 \\ 13.1} & \makecell{38.5 \\ 49.4 \\ 12.0} \\
         \hline
-        \ce{{}^{12}C} & \makecell{$n=0$ \\ $n=1$ \\ $n\geq 2$} & \makecell{37.7 \\ 45.1 \\ 17.2} & \makecell{40.0 \\ 43.3 \\ 16.7} & \makecell{38.5 \\ 44.1 \\ 17.4} & \makecell{38.8 \\ 43.6 \\ 17.6} \\
+        \ce{{}^{12}C} & \makecell{$n=0$ \\ $n=1$ \\ $n\geq 2$} & \makecell{37.2 \\ 45.4 \\ 17.3} & \makecell{39.9 \\ 43.4 \\ 16.7} & \makecell{37.0 \\ 45.5 \\ 17.5} & \makecell{40.2 \\ 43.1 \\ 16.7} \\
         \hline
-        \ce{{}^{13}C} & \makecell{$n=0$ \\ $n=1$ \\ $n\geq 2$} & \makecell{34.3 \\ 47.2 \\ 18.5} & \makecell{36.5 \\ 45.5 \\ 18.0} & \makecell{35.6 \\ 46.1 \\ 18.3} & \makecell{35.5 \\ 45.9 \\ 18.5} \\
+        \ce{{}^{13}C} & \makecell{$n=0$ \\ $n=1$ \\ $n\geq 2$} & \makecell{34.0 \\ 47.5 \\ 18.6} & \makecell{36.6 \\ 45.5 \\ 18.0} & \makecell{33.8 \\ 47.8 \\ 18.5} & \makecell{36.7 \\ 45.5 \\ 17.8} \\
         \hline
-        \ce{{}^{16}O} & \makecell{$n=0$ \\ $n=1$ \\ $n\geq 2$} & \makecell{38.0 \\ 44.5 \\ 17.4} & \makecell{41.0 \\ 42.8 \\ 16.2} & \makecell{39.4 \\ 43.4 \\ 17.2} & \makecell{39.7 \\ 43.0 \\ 17.3} \\
+        \ce{{}^{16}O} & \makecell{$n=0$ \\ $n=1$ \\ $n\geq 2$} & \makecell{37.7 \\ 44.8 \\ 17.5} & \makecell{40.9 \\ 42.9 \\ 16.2} & \makecell{37.9 \\ 44.7 \\ 17.4} & \makecell{41.0 \\ 42.6 \\ 16.4} \\
         \hline
-        \ce{{}^{35}Cl} & \makecell{$n=0$ \\ $n=1$ \\ $n\geq 2$} & \makecell{28.2 \\ 40.2 \\ 31.6} & \makecell{30.3 \\ 38.8 \\ 30.8} & \makecell{29.6 \\ 39.8 \\ 30.6} & \makecell{29.4 \\ 39.6 \\ 31.0} \\
+        \ce{{}^{35}Cl} & \makecell{$n=0$ \\ $n=1$ \\ $n\geq 2$} & \makecell{27.8 \\ 40.4 \\ 31.8} & \makecell{30.1 \\ 38.9 \\ 30.9} & \makecell{28.0 \\ 40.7 \\ 31.3} & \makecell{30.3 \\ 39.2 \\ 30.6} \\
         \hline
-        \ce{{}^{37}Cl} & \makecell{$n=0$ \\ $n=1$ \\ $n\geq 2$} & \makecell{26.2 \\ 40.6 \\ 33.1} & \makecell{28.1 \\ 39.4 \\ 32.5} & \makecell{27.2 \\ 40.3 \\ 32.5} & \makecell{27.3 \\ 40.2 \\ 32.5} \\
+        \ce{{}^{37}Cl} & \makecell{$n=0$ \\ $n=1$ \\ $n\geq 2$} & \makecell{25.8 \\ 40.8 \\ 33.4} & \makecell{27.8 \\ 39.5 \\ 32.6} & \makecell{25.5 \\ 41.3 \\ 33.2} & \makecell{28.0 \\ 39.9 \\ 32.0} \\
+        \hline
+        Mean & \makecell{$n=0$ \\ $n=1$ \\ $n\geq 2$} & \makecell{34.3 \\ 45.7 \\ 20.0} & \makecell{37.2 \\ 43.6 \\ 19.1} & \makecell{34.3 \\ 45.8 \\ 19.9} & \makecell{37.3 \\ 43.7 \\ 19.0} \\
         \hline
     \end{tabular}
 \end{table}
@@ -1106,33 +1157,18 @@ $\nu_e$, $\nu_{\mu}$ 与 \ce{{}^{1} H} 发生末态含介子的 CC 反应，反�
     \caption{通过预判选 $E_{vis} < \SI{50}{\MeV}$ 的 $\nu_e + \ce{{}^{16}O}$ 末态事例残余核素的 A-Z 分布，以及占比最多的 10 种末态核素}
 \end{figure}
 
-图 \ref{fig:o16nue-nsgl-tot} 展示了通过预判选 $E_{vis} < \SI{50}{\MeV}$ 的 $\nu_e + \ce{{}^{16}O}$ 末态事例中子单粒子动能分布和总动能分布。可以看到，末态多个中子的事例与单个中子的事例相比，单中子动能较低，中子动能总和较高
+图 \ref{fig:o16nue-nptot} 展示了通过预判选 $E_{vis} < \SI{50}{\MeV}$ 的 $\nu_e + \ce{{}^{16}O}$ 末态事例中子总动能分布和核子总动能分布。由于预判选保留的大部分 NC 事例且排除了大部分 CC 事例，图中的分布与图 \ref{fig:o16nue-nc-ntot}、\ref{fig:o16nue-nc-nptot} 非常相似，这两个分布的结构在前文已经说明
 
 \begin{figure}[!htb]
     \centering
-    \subfigure[$\nu_e + \ce{{}^{16}O}$ 中子单粒子动能分布，即每个中子的动能]{
-        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/nsgl-num.png}
+    \subfigure[中子总动能分布]{
+        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/ntot-all.png}
     }
-    \subfigure[$\nu_e + \ce{{}^{16}O}$ 中子总动能分布，即每个事例中的中子的动能之和（末态无中子事例不在图中）]{
-        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/ntot-num.png}
+    \subfigure[核子总动能分布]{
+        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/nptot-all.png}
     }
-    \caption{通过预判选 $E_{vis} < \SI{50}{\MeV}$ 的 $\nu_e + \ce{{}^{16}O}$ 末态事例中子单粒子动能分布和总动能分布}
-    \label{fig:o16nue-nsgl-tot}
-\end{figure}
-
-图 \ref{fig:o16nue-npsgl-tot} 同理，从图 \ref{fig:o16nue-nptot} 可以看出单核子和多核子总动能不同的两个峰
-
-\begin{figure}[!htb]
-    \centering
-    \subfigure[$\nu_e + \ce{{}^{16}O}$ 核子单粒子动能分布，即每个中子或质子的动能]{
-        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/npsgl-num.png}
-    }
-    \subfigure[$\nu_e + \ce{{}^{16}O}$ 核子总动能分布，即每个事例中的质子和中子的动能之和（末态无核子事例不在图中）]{
-        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/nptot-num.png}
-        \label{fig:o16nue-nptot}
-    }
-    \caption{通过预判选 $E_{vis} < \SI{50}{\MeV}$ 的 $\nu_e + \ce{{}^{16}O}$ 末态事例核子单粒子动能分布和总动能分布}
-    \label{fig:o16nue-npsgl-tot}
+    \caption{通过预判选 $E_{vis} < \SI{50}{\MeV}$ 的 $\nu_e + \ce{{}^{16}O}$ 末态中子总动能分布和核子总动能分布}
+    \label{fig:o16nue-nptot}
 \end{figure}
 
 \subsection{Final-state classification}
