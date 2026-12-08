@@ -596,7 +596,7 @@ NC 过程是中微子与核子交换 $Z^0$ 波色子的反应过程，费曼图�
     \label{fig:feynman-nc}
 \end{figure}
 
-有时，被击中的核子在脱离原子核之前，与核内其他核子相互作用，使得一次 NC 过程的中微子散射有多个核子入射。在这样的情况中，出现最多的是出射 $1 n + 1 p$
+有时，被击中的核子在脱离原子核之前，与核内其他核子相互作用，使得一次 NC 过程的中微子散射有多个核子出射。在这样的情况中，出现最多的是出射 $1 n + 1 p$，该末态在中微子击中中子或质子时都可能出现
 \begin{equation}
     \nu + \ce{{}^{16} O} \to \ce{{}^{14} N} + \nu + n + p, \quad \nu \in \{\nu_e, \bar{\nu}_e, \nu_{\mu}, \bar{\nu}_{\mu}\}
     \label{equ:nc-np}
@@ -865,7 +865,7 @@ $\nu_e$, $\nu_{\mu}$ 与 \ce{{}^{1} H} 发生末态含介子的 CC 反应，反�
 
 可以发现 NC 末态的核子动能随中微子能量增大的趋势不明显，尤其在 $E_{\nu} < \SI{500}{\MeV}$ 的中微子能量峰值附近，大多数事例的核子总动能保持在 \SI{50}{\MeV} 以下，这是因为中微子动能只有部分转移到核子上，入射中微子的大部分动能仍由其自身携带。核子总动能 $E_{n, p} < \SI{500}{\MeV}$ 的事例占 NC 事例的 $92.1\%$。% 因此我们在图 \ref{fig:o16nue-nptot-all} 中看到，大部分 NC 事例可见能量处于 $E_{vis} < \SI{50}{\MeV}$ 区间
 
-图 \ref{fig:o16nue-nc-np} 展示了 $\nu_e + \ce{{}^{16} O}$ NC 末态的中子数分布、质子数分布、它们的联合分布，以及末态中核子总数的分布。从 \ref{fig:o16nue-nc-np-joint} 可以看到，大部分 NC 末态包含一个核子，这个核子为中子或质子的概率相当，发生的反应式为 \eqref{equ:nc-n} 或 \eqref{equ:nc-p}，另有部分末态包含 $1 n + 1 p$，反应式为 \eqref{equ:nc-np}。中子分布 \ref{fig:o16nue-nc-np-n} 中的 $n == 0$ bin 即为反应 \eqref{equ:nc-p}，$n == 1$ bin 包含了反应 \eqref{equ:nc-n} 与 \eqref{equ:nc-np}；质子分布 \ref{fig:o16nue-nc-np-p} 与其非常类似
+图 \ref{fig:o16nue-nc-np} 展示了 $\nu_e + \ce{{}^{16} O}$ NC 末态的中子数分布、质子数分布、它们的联合分布，以及末态中核子总数的分布。从 \ref{fig:o16nue-nc-np-joint} 可以看到，大部分 NC 末态包含一个核子，这个核子为中子或质子的概率相当，对应反应式 \eqref{equ:nc-n} 或 \eqref{equ:nc-p}；在单中子、单质子末态之外，出现最多的 NC 末态为 $1 n + 1 p$，对应反应式 \eqref{equ:nc-np}。这三类末态占 NC 末态总数的 $66.3\%$。中子分布 \ref{fig:o16nue-nc-np-n} 中的 $n == 0$ bin 对应反应 \eqref{equ:nc-p}，$n == 1$ bin 包含了反应 \eqref{equ:nc-n} 与 \eqref{equ:nc-np}；质子分布 \ref{fig:o16nue-nc-np-p} 与其非常类似
 \begin{figure}[!htb]
     \centering
     \subfigure[NC 末态事例中子数分布]{
@@ -885,6 +885,21 @@ $\nu_e$, $\nu_{\mu}$ 与 \ce{{}^{1} H} 发生末态含介子的 CC 反应，反�
     }
     \caption{$\nu_e + \ce{{}^{16} O}$ NC 末态的中子数分布、质子数分布、它们的联合分布，以及末态中核子总数的分布}
     \label{fig:o16nue-nc-np}
+\end{figure}
+
+考察 $\nu_e + \ce{{}^{16} O}$ 的 NC 反应，由于 \ce{{}^{16} O} 核中中子数与质子数相等，且中子与质子在 NC 反应中较强的对称性，我们可以预期在 $\nu_e + \ce{{}^{16} O}$ 的 NC 反应中，中子与质子被击中的概率相当；进而，NC 末态为单中子与单质子的概率相当。在图 \ref{fig:o16nue-nc-np-joint} 中，最高的两个 bin 分别对应单中子末态与单质子末态，其概率分别为 $28.3\%$、$29.4\%$，比例为 $0.96$。图 \ref{fig:o16nue-n2p-hit} 展示了 GENIE 模拟结果中，不同入射中微子能量下 $\nu_e + \ce{{}^{16} O}$ NC 末态中中子与质子被击中的比例，图 \ref{fig:o16nue-n2p-final} 则展示了 NC 末态中单中子事例与单质子事例的比例，两张图皆附上了计算的截面比例 $\frac{\sigma_{\nu, n}}{\sigma_{\nu, p}}$ \cite{ankowski_neutron_2013}。可以看到两者与截面符合都较好，中子被击中比例在 $E_{\nu} < \SI{200}{\MeV}$ 从 0 开始快速升高，并在 \SI{200}{\MeV} 之后达到饱和，维持在一个略高于 1 的水平
+
+\begin{figure}
+    \centering
+    \subfigure[NC 反应中，中子与质子被击中的比例，随入射中微子能量变化]{
+        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/n2p-hit.png}
+        \label{fig:o16nue-n2p-hit}
+    }
+    \subfigure[NC 末态中，单中子与单质子末态的比例，随入射中微子能量变化]{
+        \includegraphics[width=0.45\linewidth]{figures/sim-recon/o16nue/n2p-final.png}
+        \label{fig:o16nue-n2p-final}
+    }
+    \caption{GENIE 模拟的 $\nu_e + \ce{{}^{16} O}$ 的 NC 末态中，不同入射中微子能量下中子与质子被击中的比例以及单中子事例与单质子事例的比例，图中红线为计算的截面比例 $\frac{\sigma_{\nu, n}}{\sigma_{\nu, p}}$ \cite{ankowski_neutron_2013}}
 \end{figure}
 
 图 \ref{fig:o16nue-nc-az} 展示了 NC 末态残余核素的 A-Z 分布，图 \ref{fig:o16nue-nc-remiso}，则展示了其中末态占比最多的 10 种核素（按占比排序），可以看到，末态占比最多的核素前 3 位依次为：\ce{{}^{15} O}、\ce{{}^{15} N}、\ce{{}^{14} N}，对应了前述的反应 \eqref{equ:nc-n}, \eqref{equ:nc-p}, \eqref{equ:nc-np}
@@ -1032,9 +1047,14 @@ $\nu_e$, $\nu_{\mu}$ 与 \ce{{}^{1} H} 发生末态含介子的 CC 反应，反�
     \end{aligned}
 \end{equation}
 
-而中子本身不带电，不在闪烁体中直接沉积能量发光，只通过散射产物质子沉积能量发光，故同动能的中子发光产额低于质子，故有 $L_n < L_p \ll L_e$
+而中子本身不带电，不在闪烁体中直接沉积能量发光，只通过散射产物质子沉积能量发光，故同动能的中子发光产额低于质子，故有 $L_n < L_p \ll L_e$。定义
+\begin{equation}
+    Q_p(E_k) = \frac{L_p(E_k)}{L_e(E_k)}
+\end{equation}
 
-我们保守估计，对于中子、质子和原子核，其可见能量为电子的 $\frac{1}{10}$（保守估计指将中子、质子可见能量评估得比真实值更低，这样原本满足 $E_{vis} \le \SI{50}{\MeV}$ 的事例必然通过预判选），故将可见能量定义为：
+即相同动能下质子发光产额与电子发光产额之比，$Q_p < 1$
+
+在 LAB 液闪（$k_B \approx \SI{0.097}{\milli\meter \MeV^{-1}}$）中，当动能 $E_k > \SI{8}{\MeV}$ 时，质子的光产额约为电子的一半 \cite{von_krosigk_measurement_2013}。我们保守估计，对于中子、质子和原子核，其可见能量为电子的 $\frac{1}{10}$（保守估计指将中子、质子可见能量评估得比真实值更低，这样原本满足 $E_{vis} \le \SI{50}{\MeV}$ 的事例必然通过预判选），故将可见能量定义为：
 \begin{equation}
     E_{vis} = E_k (\gamma, e^{\pm}, \mu^{\pm}) + E_k (\pi^{0, \pm}) + \frac{1}{10} E_k (n, p) + \frac{1}{10} E_k (\ce{{^A_Z} N})
     \label{equ:e-vis}
