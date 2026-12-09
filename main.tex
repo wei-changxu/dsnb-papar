@@ -678,7 +678,25 @@ CC 过程是中微子与核子交换 $W^{\pm}$ 波色子的反应过程，费曼
 
 \subsubsection{GENIE 模拟大气中微子-核素反应}
 
-本研究采用 GENIE v3.04.0 进行中微子-核素反应的模拟，GENIE 可以计算各味道中微子与各核素反应的各通道截面，并可以采样通量和截面模拟中微子-核素反应。本研究计算截面采用的 tune 为 G18\_02b\_00\_000，tune 定义了各过程采用的模型，G18 这意味着（待补充）。名称中的 b 表示 FSI（末态反应）模型采用：（待补充）。输入的通量如图 \ref{fig:atmos-e}、图 \ref{fig:atmos-mu} 所示
+本研究采用 GENIE v3.04.0 进行中微子-核素反应的模拟，GENIE 可以计算各味道中微子与各核素反应的各通道截面，并可以采样通量和截面模拟中微子-核素反应。本研究计算截面采用的 tune 为 G18\_02b\_00\_000，tune 定义了各过程采用的模型，表 \ref{tab:tune} 展示了与我们模拟比较相关的几个物理过程及 tune G18\_02b\_00\_000 使用的模型，例如该 tune 中，核模型选用 Bodek-Ritchie RFG 相对论费米气体模型，这描述了原子核中质子、中子的初始动量分布，影响出射核子的最低动量。名称中的 b 表示 FSI（末态反应）采用 hN 模型，即 hadron-nucleon。末态反应模型主要描述中微子击中核子后，核子在脱离原子核之前与核内其他核子的军坑哦成；hN 模型强调强子与核内单个核子的相互作用，模拟强子与核内核子逐次碰撞，建立完整核内级联模型
+
+\begin{table}[!htb]
+    \centering
+    \caption{GENIE tune G18\_02b\_00\_000 使用的模型组合（与我们的模拟比较相关的几个物理过程）}
+    \begin{tabular}{ccc}
+        物理过程 & 使用模型 & 描述 \\
+        \hline
+        核模型 & Bodek-Ritchie RFG & 核子费米运动及其高动量尾 \\
+        CCQE & Llewellyn-Smith & 带电流准弹性散射 \\
+        MEC & GENIE Empirical MEC & 经验性多核子相互作用 \\
+        RES / COH & Berger-Sehgal &  核子共振激发及介子产生\\
+        DIS & Bodek-Yang & 深度非弹性散射 \\
+        FSI & INTRANUKE hN 2018 & 初级强子在核内传播与再散射 \\
+    \end{tabular}
+    \label{tab:tune}
+\end{table}
+
+输入的通量如图 \ref{fig:atmos-e}、图 \ref{fig:atmos-mu} 所示
 
 表 \ref{tab:genie-evt} 展示了 GENIE 模拟 $\nu_e + \ce{{}^{16} O}$ 的随机一个事例，可以看到，该事例采样的中微子能量为 $E_{\nu} = \SI{269}{\MeV}$，发生 CC 散射
 
