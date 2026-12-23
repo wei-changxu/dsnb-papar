@@ -131,6 +131,45 @@ So, we get the DSNB-induced positron spectrum in figure \ref{fig:dsnb-rate}
 The applied IBD rate induced by DSNB is $2.2 \pm 0.7$, given the neutrino temperature $\SI{6}{\MeV}$ and exposure $\SI{20}{\kilo\tonne year}$
 
 \newpage
+\section{探测介质}
+\subsection{LiCl 水基液闪}
+
+\subsubsection{中子俘获性质}
+
+中子在 LiCl 水基液闪中终止，或是被核素俘获，或是与核素发生非弹性散射，本部分将介绍中子和 LiCl 水基液闪中主要核素的反应，包括它们的末态类型、可见能量、寿命等等
+
+俘获寿命的计算公式为：
+\begin{equation}
+    \begin{aligned}
+        \tau & = \frac{1}{n \sigma v} \\
+        & = \frac{M}{\rho \omega N_A} \frac{1}{\sigma}
+    \end{aligned}
+\end{equation}
+
+其中 $\sigma$ 为反应截面，$v$ 为中子速度，在本节计算中我们取热中子速度 $v = \SI{2200}{\meter \per \second}$； $n = \frac{\rho \omega N_A}{M}$ 表示对应核素的数密度，单位为 \si{\per\centi\meter\cubed}，$M$, $\rho$, $\omega$, $N_A$ 分别表示核素的摩尔质量、介质的密度、核素在元素中的质量分数，阿伏伽德罗常数。
+
+可见，中子在
+
+\paragraph{\ce{{}^{1} H}}
+\begin{equation}
+    n + \ce{{}^{1} H} \to \ce{{}^{2} H}^{*}
+    \label{equ:cap-h1}
+\end{equation}
+
+其中，$\ce{{}^{2} H}^{*} \to \ce{{}^{2} H} + \gamma (\SI{2.2}{\MeV})$，即末态产生一个 \SI{2.2}{\MeV} 单能伽马
+
+反应 \eqref{equ:cap-h1} 的截面为 \SI{0.332}{\barn}。水的密度为 $\rho_{\ce{H_2O}} = \SI{1.00}{\gram\per\centi\meter\cubed}$，摩尔质量为 $M_{\ce{H_2O}} = \SI{18.015}{\gram\per\mol}$，以 \SI{2200}{\meter \per \second} 热中子计算，中子在水中 \ce{{}^{1} H} 上的俘获寿命为：
+
+
+
+\paragraph{\ce{{}^{6} Li}}
+\paragraph{\ce{{}^{7} Li}}
+\paragraph{\ce{{}^{35} Cl}}
+\paragraph{\ce{{}^{37} Cl}}
+
+\subsection{LAB}
+
+\newpage
 \section{Simulation and Event Reconstruction}
 \subsection{DSNB and background simulation}
 \subsection{vertex reconstruction}
