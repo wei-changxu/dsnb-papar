@@ -28,7 +28,7 @@
   /graph drawing/sibling distance/.code={},
 }
 
-\title{DSNB detection with LiCl water solution}
+\title{DSNB detection with \ce{LiCl} water solution}
 \author{Changxu Wei}
 \date{February 2026}
 
@@ -57,8 +57,8 @@ advantages:
     \item far away from nuclear reactors
 \end{itemize}
 
-\subsection{LiCl water solution}
-introduction to LiCl water solution
+\subsection{\ce{LiCl} water solution}
+introduction to \ce{LiCl} water solution
 
 advantages:
 \begin{itemize}
@@ -132,23 +132,100 @@ The applied IBD rate induced by DSNB is $2.2 \pm 0.7$, given the neutrino temper
 
 \newpage
 \section{探测介质}
-\subsection{LiCl 水基液闪}
+\subsection{\ce{LiCl} 水基液闪}
 
-\subsubsection{中子俘获性质}
+本研究采用的 \ce{LiCl} 水基液闪为 \ce{LiCl} 饱和水溶液，其密度 $\rho_{\ce{LiCl(aq)}} = \qty{1.27}{\gram\per\centi\meter\cubed}$，其中水的质量占比为 $r_{\ce{H_2O}} = 54.7\%$，\ce{LiCl} 质量占比为 $r_{\ce{LiCl}} = 45.3\%$，其中掺杂少量有机波长转换剂。其中各元素主要同位素丰度如表 \ref{tab:abundance} 所示。
 
-中子在 LiCl 水基液闪中终止，或是被核素俘获，或是与核素发生非弹性散射，本部分将介绍中子和 LiCl 水基液闪中主要核素的反应，包括它们的末态类型、可见能量、寿命等等
+\begin{table}
+    \centering
+    \caption{\ce{LiCl} 水基液闪中各元素主要同位素丰度}
+    \begin{tabular}{ccc}
+        \hline
+        元素 & 同位素 & 丰度 \\
+        \hline
+        \ce{H} & \makecell{\ce{{}^{1}H} \\ \ce{{}^{2}H}} & \makecell{$99.9\%$ \\ $0.1\%$} \\
+        \hline
+        \ce{Li} & \makecell{\ce{{}^{6}Li} \\ \ce{{}^{7}Li}} & \makecell{$7.8\%$ \\ $92.2\%$} \\
+        \hline
+        \ce{C} & \makecell{\ce{{}^{12}C} \\ \ce{{}^{13}C}} & \makecell{$99.0\%$ \\ $1.0\%$} \\
+        \hline
+        \ce{O} & \makecell{\ce{{}^{16}O} \\ \ce{{}^{17}O} \\ \ce{{}^{18}O}} & \makecell{$99.7\%$ \\ $0.04\%$ \\ $0.26\%$} \\
+        \hline
+        \ce{Cl} & \makecell{\ce{{}^{35}Cl} \\ \ce{{}^{37}Cl}} & \makecell{$75.8\%$ \\ $24.2\%$} \\
+    \end{tabular}
+    \label{tab:abundance}
+\end{table}
 
-俘获寿命的计算公式为：
+\subsubsection{中子非弹性散射和俘获}
+
+中子在 \ce{LiCl} 水基液闪中终止，或是被核素俘获，或是与核素发生非弹性散射，本部分将介绍中子和 \ce{LiCl} 水基液闪中主要核素的反应，包括它们的末态类型、可见能量、寿命等等
+
+中子寿命的计算公式为：
 \begin{equation}
-    \begin{aligned}
-        \tau & = \frac{1}{n \sigma v} \\
-        & = \frac{M}{\rho \omega N_A} \frac{1}{\sigma}
-    \end{aligned}
+    \tau = \frac{1}{n \sigma v} = \frac{M}{\rho \omega N_A} \frac{1}{\sigma v}
 \end{equation}
 
 其中 $\sigma$ 为反应截面，$v$ 为中子速度，在本节计算中我们取热中子速度 $v = \SI{2200}{\meter \per \second}$； $n = \frac{\rho \omega N_A}{M}$ 表示对应核素的数密度，单位为 \si{\per\centi\meter\cubed}，$M$, $\rho$, $\omega$, $N_A$ 分别表示核素的摩尔质量、介质的密度、核素在元素中的质量分数，阿伏伽德罗常数。
 
-可见，中子在
+可见，中子在某个核素上的寿命不仅与反应截面有关，也与所处的介质有关。例如，中子在水中的 \ce{{}^{1}H} 上俘获，与在水基液闪中的 \ce{{}^{1}H} 上俘获，由于原子核数密度不同，寿命也有区别
+
+在介质中存在多种可反应介质的情况下，中子总寿命 $\tau_{tot}$：
+\begin{equation}
+    \frac{1}{\tau_{tot}} = \sum_{i} \frac{1}{\tau_i}
+\end{equation}
+
+在大气中微子本底事例中，中子能量峰值 $\sim \qty{10}{\MeV}$，最高可达数百 \unit{\MeV}。能量较高时，中子与核素发生非弹性散射，慢化后的中子在核上俘获
+
+\paragraph{俘获}
+\begin{equation}
+    n + \ce{{}^{6}Li} \to \ce{{}^{3}H} + \ce{{}^{4}He} \label{equ:cap-li6}
+\end{equation}
+
+\paragraph{非弹性散射}
+在 \ce{LiCl} 水基液闪中，中子在除了 \ce{H} 之外的几乎所有核素上发生非弹性散射，包括 \ce{{}^{6}Li}、\ce{{}^{7}Li}、\ce{{}^{16}O}、\ce{{}^{35}Cl}、\ce{{}^{37}Cl}，反应式可以概括为：
+\begin{equation}
+    n + \ce{{}^{A}_{Z}X} \to {}^{A + 1 - m_n - m_p - 4 m_{\alpha}}_{Z - m_p - 2 m_{\alpha}}\mathrm{Y} + m_n n + m_p p + m_{\alpha} \ce{{}^{4}He} + m_{\gamma} \gamma
+\end{equation}
+
+其中，$\ce{{}^{A}_{Z}X} \in \{\ce{{}^{6}Li}, \ce{{}^{7}Li}, \ce{{}^{16}O}, \ce{{}^{35}Cl}, \ce{{}^{37}Cl}\}$。而 $m_n, m_p, m_{\alpha}, m_{\gamma} \in \mathbb{N}$ 表示末态各粒子的数量，在非弹性散射中，末态不仅有核子，也可能出现 $\alpha$ 粒子，以及末态核衰变产生的 $\gamma$
+
+如前文所讨论的，反应 \eqref{equ:cap-li6} 被归类到俘获，不在非弹性散射中讨论
+
+图 \ref{fig:xsec-inel} 展示了中子与各核素发生非弹性散射的微分截面，图 \ref{fig:xsec-incel-low}、图 \ref{fig:xsec-incel-high} 数据来源不同，因此两者在 $E_k = \qty{20}{\MeV}$ 的截面数据不连续，故分开为两张图
+
+\begin{figure}[!htb]
+    \centering
+    \subfigure[中子与不同核素发生非弹性散射截面 $E_k \in [0, 20] \unit{\MeV}$]{
+        \includegraphics[width=0.45\linewidth]{figures/background/neutron-capture/xsec-inel-low.png}
+    }
+    \subfigure[中子与不同核素发生非弹性散射截面 $E_k \in [20, 200] \unit{\MeV}$]{
+        \includegraphics[width=0.45\linewidth]{figures/background/neutron-capture/xsec-inel-high.png}
+    }
+    \caption{中子与核素：$\ce{{}^{6}Li}, \ce{{}^{7}Li}, \ce{{}^{16}O}, \ce{{}^{35}Cl}, \ce{{}^{37}Cl}$ 发生非弹性散射微分截面}
+    \label{fig:xsec-inel}
+\end{figure}
+
+图 \ref{fig:nek} 展示了大气中微子与核素反应末态的中子动能分布
+
+根据中子能量分布（图 \ref{fig:nek}）和微分截面（图 \ref{fig:xsec-inel}），我们积分得到中子和每一种核素发生非弹的总截面 $\sigma$ 以及平均截面与速度的积 $\langle \sigma v \rangle$，用于计算平均反应时间。非弹平均反应时间的计算如表 \ref{tab:t-inel} 所示
+
+\begin{table}[htbp]
+    \centering
+    \caption{中子非弹性散射反应参数（$\tau_{\mathrm{tot}}=6.746\,\mathrm{ns}$）}
+    \label{tab:neutron_inelastic_rates}
+    \begin{tabular}{cccccc}
+        \hline
+        同位素 & $\bar{\sigma}$ [barn] & $\overline{\sigma v}$ [$10^{-15}\,\mathrm{cm^3/s}$] & $n$ [$10^{22}\,\mathrm{cm^{-3}}$] & $\tau$ [ns] & 反应占比 \\
+        \hline
+        $^{6}\mathrm{Li}$ & 0.3492 & 2.1985 & 0.0638 & 713.501 & 0.95\% \\
+        $^{7}\mathrm{Li}$ & 0.3105 & 2.1310 & 0.7536 & 62.273 & 10.83\% \\
+        $^{16}\mathrm{O}$ & 0.4228 & 3.3495 & 2.3153 & 12.895 & 52.32\% \\
+        $^{35}\mathrm{Cl}$ & 0.8617 & 6.4981 & 0.6195 & 24.840 & 27.16\% \\
+        $^{37}\mathrm{Cl}$ & 0.8419 & 6.5558 & 0.1978 & 77.120 & 8.75\% \\
+        \hline
+    \end{tabular}
+\end{table}
+
 
 \paragraph{\ce{{}^{1} H}}
 \begin{equation}
@@ -156,15 +233,53 @@ The applied IBD rate induced by DSNB is $2.2 \pm 0.7$, given the neutrino temper
     \label{equ:cap-h1}
 \end{equation}
 
-其中，$\ce{{}^{2} H}^{*} \to \ce{{}^{2} H} + \gamma (\SI{2.2}{\MeV})$，即末态产生一个 \SI{2.2}{\MeV} 单能伽马
+其中，$\ce{{}^{2} H}^{*} \to \ce{{}^{2} H} + \gamma \quad (\SI{2.2}{\MeV})$，即末态产生一个 \SI{2.2}{\MeV} 单能伽马粒子
 
-反应 \eqref{equ:cap-h1} 的截面为 \SI{0.332}{\barn}。水的密度为 $\rho_{\ce{H_2O}} = \SI{1.00}{\gram\per\centi\meter\cubed}$，摩尔质量为 $M_{\ce{H_2O}} = \SI{18.015}{\gram\per\mol}$，以 \SI{2200}{\meter \per \second} 热中子计算，中子在水中 \ce{{}^{1} H} 上的俘获寿命为：
+反应 \eqref{equ:cap-h1} 的截面为 \SI{0.332}{barn}。水的密度为 $\rho_{\ce{H_2O}} = \SI{1.00}{\gram\per\centi\meter\cubed}$，摩尔质量为 $M_{\ce{H_2O}} = \SI{18.015}{\gram\per\mol}$，而 \ce{{}^{1}H} 在 \ce{H} 中的质量分数为 $99.9\%$。故中子在水中 \ce{{}^{1} H} 上的俘获寿命为：
+\begin{equation}
+    \tau_{\ce{{}^{1}H}, \ce{H_2O}} = \frac{M_{\ce{H_2O}}}{2 \rho_{\ce{H_2O}} \omega_{\ce{{}^{1}H}} N_A} \frac{1}{\sigma v} = \SI{205.1}{\micro\second}
+\end{equation}
 
+在 \ce{LiCl} 水基液闪中，\ce{{}^{1}H} 的原子核数密度为：
+\begin{equation}
+    n_{\ce{{}^{1}H}, \ce{LiCl(aq)}} = n_{\ce{{}^{1}H}, \ce{H_2O}} \frac{\rho_{\ce{LiCl(aq)}}}{\rho_{\ce{H_2O}}} r_{\ce{H_2O}}
+\end{equation}
 
+\begin{equation}
+    \Rightarrow \tau_{\ce{{}^{1}H}, \ce{LiCl(aq)}} = \tau_{\ce{{}^{1}H}, \ce{H_2O}} \frac{\rho_{\ce{H_2O}}}{r_{\ce{H_2O}} \rho_{\ce{LiCl(aq)}}} = \qty{295.2}{\micro\second}
+\end{equation}
 
 \paragraph{\ce{{}^{6} Li}}
+
+中子与 \ce{{}^{6}Li} 发生非弹性散射，末态主要有两类：
+\begin{subequations}
+    \begin{align}
+        & n + \ce{{}^{6}Li} \to n + \ce{{}^{6}Li}^* \label{equ:cap-li6-1} \\
+        & n + \ce{{}^{6}Li} \to \ce{{}^{3}H} + \ce{{}^{4}He} \label{equ:cap-li6-2} \\
+    \end{align}
+\end{subequations}
+
+在中子与 \ce{{}^{6}Li} 的反应中，反应 \eqref{equ:cap-li6-2} 占多数，约 $98\%$。在 \eqref{equ:cap-li6-1} 中，末态核发生衰变：
+\begin{subequations}
+    \begin{align}
+        & \ce{{}^{6}Li}^* \to \ce{{}^{6}Li} + \gamma('s) \\
+        & \ce{{}^{6}Li}^* \to \ce{{}^{4}He} + n + p + \gamma('s)
+    \end{align}
+\end{subequations}
+
 \paragraph{\ce{{}^{7} Li}}
 \paragraph{\ce{{}^{35} Cl}}
+
+中子既可以在 \ce{{}^{35}Cl} 上俘获，也可以与其发生非弹性散射：
+\begin{subequations}
+    \begin{align}
+        & n + \ce{{}^{35}Cl} \to \ce{{}^{36}Cl}^* \\
+        & n + \ce{{}^{35}Cl} \to \ce{{}^{35-x+1}_{17-y}N} + x n + y p + \gamma('s) \label{equ:cap-cl35-121}
+    \end{align}
+\end{subequations}
+
+反应 \eqref{equ:cap-cl35-121} 末态放出若干核子，也有 $\alpha$ 粒子和退激 $\gamma$ 产生
+
 \paragraph{\ce{{}^{37} Cl}}
 
 \subsection{LAB}
@@ -440,8 +555,8 @@ $n_c, n_s$ 在顶点确定之后，就能由电子模型计算出唯一值
 \begin{equation}
     \left\{
     \begin{aligned}
-        & f_c = P(t = t^{photon} | Cherenkov, LiCl scintillator) \\
-        & f_s = P(t = t^{photon} | Scintillation, LiCl scintillator)
+        & f_c = P(t = t^{photon} | Cherenkov, \ce{LiCl} scintillator) \\
+        & f_s = P(t = t^{photon} | Scintillation, \ce{LiCl} scintillator)
     \end{aligned}
     \right.
 \end{equation}
@@ -717,7 +832,7 @@ CC 过程是中微子与核子交换 $W^{\pm}$ 波色子的反应过程，费曼
 
 \subsubsection{GENIE 模拟大气中微子-核素反应}
 
-本研究采用 GENIE v3.04.0 进行中微子-核素反应的模拟，GENIE 可以计算各味道中微子与各核素反应的各通道截面，并可以采样通量和截面模拟中微子-核素反应。本研究计算截面采用的 tune 为 G18\_02b\_00\_000，tune 定义了各过程采用的模型，表 \ref{tab:tune} 展示了与我们模拟比较相关的几个物理过程及 tune G18\_02b\_00\_000 使用的模型，例如该 tune 中，核模型选用 Bodek-Ritchie RFG 相对论费米气体模型，这描述了原子核中质子、中子的初始动量分布，影响出射核子的最低动量。名称中的 b 表示 FSI（末态反应）采用 hN 模型，即 hadron-nucleon。末态反应模型主要描述中微子击中核子后，核子在脱离原子核之前与核内其他核子的军坑哦成；hN 模型强调强子与核内单个核子的相互作用，模拟强子与核内核子逐次碰撞，建立完整核内级联模型
+本研究采用 GENIE v3.04.0 进行中微子-核素反应的模拟，GENIE 可以计算各味道中微子与各核素反应的各通道截面，并可以采样通量和截面模拟中微子-核素反应。本研究计算截面采用的 tune 为 G18\_02b\_00\_000，tune 定义了各过程采用的模型，表 \ref{tab:tune} 展示了与我们模拟比较相关的几个物理过程及 tune G18\_02b\_00\_000 使用的模型，例如该 tune 中，核模型选用 Bodek-Ritchie RFG 相对论费米气体模型，这描述了原子核中质子、中子的初始动量分布，影响出射核子的最低动量。名称中的 b 表示 FSI（末态反应）采用 hN 模型，即 hadron-nucleon。末态反应模型主要描述中微子击中核子后，核子在脱离原子核之前与核内其他核子的散射；hN 模型强调强子与核内单个核子的相互作用，模拟强子与核内核子逐次碰撞，建立完整核内级联模型
 
 \begin{table}[!htb]
     \centering
@@ -2385,7 +2500,7 @@ where $b$ is the nearest integer around $S + \mu_{bkg}$, and $a$ is determined b
     \label{fig:sensitivity}
 \end{figure}
 
-It can be found that in the LiCl water solution detector, the sensitivity of DSNB is the greatest, slightly greater than that in the Slow-LS detector.
+It can be found that in the \ce{LiCl} water solution detector, the sensitivity of DSNB is the greatest, slightly greater than that in the Slow-LS detector.
 
 \newpage
 \section{Summary}
