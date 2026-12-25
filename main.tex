@@ -3,6 +3,7 @@
   a4paper,
   margin=2.5cm
 ]{geometry}
+\usepackage[hidelinks]{hyperref}
 \usepackage{graphicx} % Required for inserting images
 \usepackage{subfigure}
 \usepackage{siunitx}
@@ -152,6 +153,7 @@ The applied IBD rate induced by DSNB is $2.2 \pm 0.7$, given the neutrino temper
         \ce{O} & \makecell{\ce{{}^{16}O} \\ \ce{{}^{17}O} \\ \ce{{}^{18}O}} & \makecell{$99.7\%$ \\ $0.04\%$ \\ $0.26\%$} \\
         \hline
         \ce{Cl} & \makecell{\ce{{}^{35}Cl} \\ \ce{{}^{37}Cl}} & \makecell{$75.8\%$ \\ $24.2\%$} \\
+        \hline
     \end{tabular}
     \label{tab:abundance}
 \end{table}
@@ -163,6 +165,7 @@ The applied IBD rate induced by DSNB is $2.2 \pm 0.7$, given the neutrino temper
 中子寿命的计算公式为：
 \begin{equation}
     \tau = \frac{1}{n \sigma v} = \frac{M}{\rho \omega N_A} \frac{1}{\sigma v}
+    \label{equ:lifetime}
 \end{equation}
 
 其中 $\sigma$ 为反应截面，$v$ 为中子速度，在本节计算中我们取热中子速度 $v = \SI{2200}{\meter \per \second}$； $n = \frac{\rho \omega N_A}{M}$ 表示对应核素的数密度，单位为 \si{\per\centi\meter\cubed}，$M$, $\rho$, $\omega$, $N_A$ 分别表示核素的摩尔质量、介质的密度、核素在元素中的质量分数，阿伏伽德罗常数。
@@ -177,9 +180,80 @@ The applied IBD rate induced by DSNB is $2.2 \pm 0.7$, given the neutrino temper
 在大气中微子本底事例中，中子能量峰值 $\sim \qty{10}{\MeV}$，最高可达数百 \unit{\MeV}。能量较高时，中子与核素发生非弹性散射，慢化后的中子在核上俘获
 
 \paragraph{俘获}
+在 \ce{LiCl} 水基液闪中，中子主要在 \ce{{}^{1}H} 和 \ce{{}^{35}Cl} 上俘获，即核素吸收中子进入激发态，并在短时间内退激释放 $\gamma$。而 \ce{{}^{6}Li} 的 $(n, t)$ 散射，其截面、反应时间特征与俘获更接近，因此也在也在俘获中讨论，如图 \ref{fig:xsec-20}，图 \ref{fig:xsec-20-cap}、图 \ref{fig:xsec-20-inel} 分别是俘获和非弹性散射的截面，其中图 \ref{fig:xsec-20-cap} 中包含 $\ce{{}^{6}Li}(n, t)\ce{{}^{4}He}$ 反应截面，图 \ref{fig:xsec-20-inel} 中的 \ce{{}^{6}Li} 非弹截面不包含 $\ce{{}^{6}Li}(n, t)\ce{{}^{4}He}$。可以看到，$\ce{{}^{6}Li}(n, t)\ce{{}^{4}He}$ 截面和俘获相同，在 $[10^{-3}, 2 \times 10^{7}] \unit{\eV}$ 能区整体递减，而非弹截面在 $[1, 10] \unit{\MeV}$ 能区递增，且反应阈值为 $\sim \qty{1}{\MeV}$，部分中子与 \ce{{}^{35}Cl} 非弹反应道无反应阈值，主要为以下反应：
+\begin{subequations}
+    \begin{align}
+        & n + \ce{{}^{35}Cl} \to \ce{{}^{35}S} + p, \quad Q = + \qty{0.615}{\MeV} \\
+        & n + \ce{{}^{35}Cl} \to \ce{{}^{32}P} + \alpha, \quad Q = + \qty{0.938}{\MeV}
+    \end{align}
+\end{subequations}
+
+\begin{figure}[!htb]
+    \centering
+    \subfigure[中子在 \ce{{}^{1}H}, \ce{{}^{35}Cl} 上俘获反应截面，以及 $\ce{{}^{6}Li}(n, t)\ce{{}^{4}He}$ 反应截面]{
+        \includegraphics[width=0.45\linewidth]{figures/background/neutron-capture/xsec-cap-log.png}
+        \label{fig:xsec-20-cap}
+    }
+    \subfigure[中子与 \ce{LiCl} 水基液闪中核素非弹性散射截面，其中 \ce{{}^{6}Li} 的非弹截面不包含 $\ce{{}^{6}Li}(n, t)\ce{{}^{4}He}$]{
+        \includegraphics[width=0.45\linewidth]{figures/background/neutron-capture/xsec-inel-log.png}
+        \label{fig:xsec-20-inel}
+    }
+    \caption{中子与 \ce{LiCl} 水基液闪中核素的吸收与非弹性散射反应截面，能区为 $[10^{-3}, 2 \times 10^{7}] \unit{\eV}$}
+    \label{fig:xsec-20}
+\end{figure}
+
+因此，中子俘获的反应式可以概括为：
+\begin{subequations}
+    \begin{align}
+        & n + \ce{{}^{Z}_{A}X} \to \ce{{}^{Z}_{A+1}Y}^* \\
+        & n + \ce{{}^{6}Li} \to \ce{{}^{3}H} + \ce{{}^{4}He} \label{equ:cap-li6}
+    \end{align}
+\end{subequations}
+
+其中，$\ce{{}^{Z}_{A}X} \in \{\ce{{}^{1}H}, \ce{{}^{35}Cl}\}$
+
+表 \ref{tab:t-cap} 展示了这三种核素吸收中子的截面、原子核数密度、寿命。中子在 \ce{LiCl} 水基液闪中发生非弹性散射的平均时间为
 \begin{equation}
-    n + \ce{{}^{6}Li} \to \ce{{}^{3}H} + \ce{{}^{4}He} \label{equ:cap-li6}
+    \tau_{cap} = \qty{5.125}{\micro\second}
 \end{equation}
+
+其中，根据 \eqref{equ:lifetime}：$n = \frac{\rho \omega N_A}{M}$，有：
+\begin{subequations}
+    \begin{align}
+        & n_{\ce{Li} / \ce{Cl}} = \omega_{\ce{Li} / \ce{Cl}} \frac{r_{\ce{LiCl}} \rho_{\ce{LiCl(aq) N_A}}}{M_{\ce{LiCl}}} = \omega_{\ce{Li} / \ce{Cl}} \times 0.82 \times 10^{22} \unit{\per\centi\meter\cubed} \\
+        & n_{\ce{H} / \ce{O}} = \omega_{\ce{H} / \ce{O}} \frac{r_{\ce{H_2O}} \rho_{\ce{LiCl(aq) N_A}}}{M_{\ce{H_2O}}} = \omega_{\ce{H} / \ce{O}} \times 2.32 \times 10^{22} \unit{\per\centi\meter\cubed}
+    \end{align}
+\end{subequations}
+
+\begin{table}[htbp]
+    \centering
+    \caption{中子被不同核素吸收的截面、核素数密度、吸收寿命。计算中的热中子速度 $v = \qty{2200}{\meter\per\second}$；计算结果吸收寿命 $\tau_{cap} = \qty{5.125}{\micro\second}$}
+    \label{tab:t-cap}
+    \begin{tabular}{ccccc}
+        \hline
+        同位素 & $\sigma$ [\unit{barn}] & $n$ [$10^{21} \unit{\per\centi\meter\cubed}$] & $\tau$ [\unit{\micro\second}] & 反应占比 \\
+        \hline
+        \ce{{}^{1}H} & 0.332 & 46.38 & 295.182 & 1.74 \% \\
+        \ce{{}^{6}Li} & 940 & 0.637 & 7.588 & 67.54 \% \\
+        \ce{{}^{35}Cl} & 44 & 6.193 & 16.681 & 30.72 \% \\
+        \hline
+    \end{tabular}
+\end{table}
+
+经过 Geant4 探测器模拟，我们得到中子的吸收寿命和末态可见能量（读取模拟径迹根据 \eqref{equ:birks} 计算）分布，如图 \ref{fig:t-e-cap}。模拟中吸收寿命 $\tau = \qty{5.21}{\micro\second}$，中子被 \ce{{}^{1}H}, \ce{{}^{6}Li}, \ce{{}^{35}Cl} 吸收，典型的末态可见能量分别为 \qty{0.50}{\MeV}, \qty{2.23}{\MeV}, \qty{8.58}{\MeV}
+
+\begin{figure}[!htb]
+    \centering
+    \subfigure[中子吸收寿命分布，在介质中，中子与各核素的平均反应时间相当，总平均时间为 \qty{5.21}{\micro\second}，与表 \ref{tab:t-cap} 中结果 \qty{5.125}{\micro\second} 相近]{
+        \includegraphics[width=0.45\linewidth]{figures/background/neutron-capture/tcap-cap.png}
+    }
+    \subfigure[中子吸收的末态可见能量分布，可以看到 \ce{{}^{1}H}, \ce{{}^{6}Li}, \ce{{}^{35}Cl} 的典型末态可见能量分别为 \qty{0.50}{\MeV}, \qty{2.23}{\MeV}, \qty{8.58}{\MeV}]{
+        \includegraphics[width=0.45\linewidth]{figures/background/neutron-capture/edep-cap.png}
+    }
+    \caption{经过 Geant4 探测器模拟，中子发生非弹性散射的反应时间和末态可见能量分布，核素 \ce{{}^{1}H}, \ce{{}^{6}Li}, \ce{{}^{35}Cl} 吸收中子占所有中子被吸收的比例分别为 $1.89\%$, $67.61\%$, $30.30\%$，与表 \ref{tab:t-cap} 最后一列结果相近}
+    \label{fig:t-e-cap}
+\end{figure}
+
 
 \paragraph{非弹性散射}
 在 \ce{LiCl} 水基液闪中，中子在除了 \ce{H} 之外的几乎所有核素上发生非弹性散射，包括 \ce{{}^{6}Li}、\ce{{}^{7}Li}、\ce{{}^{16}O}、\ce{{}^{35}Cl}、\ce{{}^{37}Cl}，反应式可以概括为：
@@ -191,96 +265,66 @@ The applied IBD rate induced by DSNB is $2.2 \pm 0.7$, given the neutrino temper
 
 如前文所讨论的，反应 \eqref{equ:cap-li6} 被归类到俘获，不在非弹性散射中讨论
 
-图 \ref{fig:xsec-inel} 展示了中子与各核素发生非弹性散射的微分截面，图 \ref{fig:xsec-incel-low}、图 \ref{fig:xsec-incel-high} 数据来源不同，因此两者在 $E_k = \qty{20}{\MeV}$ 的截面数据不连续，故分开为两张图
+图 \ref{fig:xsec-inel} 展示了中子与各核素发生非弹性散射的微分截面，图 \ref{fig:xsec-inel-low}、图 \ref{fig:xsec-inel-high} 数据来源不同，因此两者在 $E_k = \qty{20}{\MeV}$ 的截面数据不连续，故分开为两张图
 
 \begin{figure}[!htb]
     \centering
-    \subfigure[中子与不同核素发生非弹性散射截面 $E_k \in [0, 20] \unit{\MeV}$]{
+    \subfigure[{中子与不同核素发生非弹性散射截面 $E_k \in [0, 20] \unit{\MeV}$}]{
         \includegraphics[width=0.45\linewidth]{figures/background/neutron-capture/xsec-inel-low.png}
+        \label{fig:xsec-inel-low}
     }
-    \subfigure[中子与不同核素发生非弹性散射截面 $E_k \in [20, 200] \unit{\MeV}$]{
+    \subfigure[{中子与不同核素发生非弹性散射截面 $E_k \in [20, 200] \unit{\MeV}$}]{
         \includegraphics[width=0.45\linewidth]{figures/background/neutron-capture/xsec-inel-high.png}
+        \label{fig:xsec-inel-high}
     }
-    \caption{中子与核素：$\ce{{}^{6}Li}, \ce{{}^{7}Li}, \ce{{}^{16}O}, \ce{{}^{35}Cl}, \ce{{}^{37}Cl}$ 发生非弹性散射微分截面}
+    \caption{中子与核素：\ce{{}^{6}Li}, \ce{{}^{7}Li}, \ce{{}^{16}O}, \ce{{}^{35}Cl}, \ce{{}^{37}Cl} 发生非弹性散射微分截面}
     \label{fig:xsec-inel}
 \end{figure}
 
-图 \ref{fig:nek} 展示了大气中微子与核素反应末态的中子动能分布
+图 \ref{fig:nek} 展示了大气中微子与 \ce{LiCl} 水基液闪中各核素反应 NC 末态的中子动能分布
 
-根据中子能量分布（图 \ref{fig:nek}）和微分截面（图 \ref{fig:xsec-inel}），我们积分得到中子和每一种核素发生非弹的总截面 $\sigma$ 以及平均截面与速度的积 $\langle \sigma v \rangle$，用于计算平均反应时间。非弹平均反应时间的计算如表 \ref{tab:t-inel} 所示
+\begin{figure}
+    \centering
+    \includegraphics[width=0.45\linewidth]{figures/background/neutron-capture/nek.png}
+    \caption{大气中微子与 \ce{LiCl} 水基液闪中各核素反应 NC 末态的中子动能分布}
+    \label{fig:nek}
+\end{figure}
+
+根据中子能量分布（图 \ref{fig:nek}）和微分截面（图 \ref{fig:xsec-inel}），我们积分得到中子和每一种核素发生非弹的总截面 $\sigma$ 以及平均截面与速度的积 $\langle \sigma v \rangle$，用于计算平均反应时间。非弹平均反应时间的计算如表 \ref{tab:t-inel} 所示。中子在 \ce{LiCl} 水基液闪中发生非弹性散射的平均时间为
+\begin{equation}
+    \tau_{inel} = \qty{7.746}{\nano\second}
+\end{equation}
 
 \begin{table}[htbp]
     \centering
-    \caption{中子非弹性散射反应参数（$\tau_{\mathrm{tot}}=6.746\,\mathrm{ns}$）}
-    \label{tab:neutron_inelastic_rates}
+    \caption{中子与不同核素发生非弹性散射反应截面、核素数密度、平均反应时间。参加反应中子平均速度 $\bar{v} = 7.94 \times 10^{7} \unit{\meter\per\second}$；经计算中子非弹平均时间 $\tau_{inel} = \qty{7.746}{\nano\second}$}
+    \label{tab:t-inel}
     \begin{tabular}{cccccc}
         \hline
-        同位素 & $\bar{\sigma}$ [barn] & $\overline{\sigma v}$ [$10^{-15}\,\mathrm{cm^3/s}$] & $n$ [$10^{22}\,\mathrm{cm^{-3}}$] & $\tau$ [ns] & 反应占比 \\
+        同位素 & $\sigma$ [\unit{barn}] & $\langle \sigma v \rangle$ [$10^{-15} \unit{\centi\meter\cubed\per\second}$] & $n$ [$10^{22} \unit{\per\centi\meter\cubed}$] & $\tau$ [\unit{\nano\second}] & 反应占比 \\
         \hline
-        $^{6}\mathrm{Li}$ & 0.3492 & 2.1985 & 0.0638 & 713.501 & 0.95\% \\
-        $^{7}\mathrm{Li}$ & 0.3105 & 2.1310 & 0.7536 & 62.273 & 10.83\% \\
-        $^{16}\mathrm{O}$ & 0.4228 & 3.3495 & 2.3153 & 12.895 & 52.32\% \\
-        $^{35}\mathrm{Cl}$ & 0.8617 & 6.4981 & 0.6195 & 24.840 & 27.16\% \\
-        $^{37}\mathrm{Cl}$ & 0.8419 & 6.5558 & 0.1978 & 77.120 & 8.75\% \\
+        \ce{{}^{6}Li} & 0.3492 & 2.1985 & 0.0638 & 713.501 & 0.95\% \\
+        \ce{{}^{7}Li} & 0.3105 & 2.1310 & 0.7536 & 62.273 & 10.83\% \\
+        \ce{{}^{16}O} & 0.4228 & 3.3495 & 2.3153 & 12.895 & 52.32\% \\
+        \ce{{}^{35}Cl} & 0.8617 & 6.4981 & 0.6195 & 24.840 & 27.16\% \\
+        \ce{{}^{37}Cl} & 0.8419 & 6.5558 & 0.1978 & 77.120 & 8.75\% \\
         \hline
     \end{tabular}
 \end{table}
 
+经过 Geant4 探测器模拟，我们得到中子发生非弹性散射的反应时间和末态可见能量（读取模拟径迹根据 \eqref{equ:birks} 计算）分布，如图 \ref{fig:t-e-inel}
 
-\paragraph{\ce{{}^{1} H}}
-\begin{equation}
-    n + \ce{{}^{1} H} \to \ce{{}^{2} H}^{*}
-    \label{equ:cap-h1}
-\end{equation}
-
-其中，$\ce{{}^{2} H}^{*} \to \ce{{}^{2} H} + \gamma \quad (\SI{2.2}{\MeV})$，即末态产生一个 \SI{2.2}{\MeV} 单能伽马粒子
-
-反应 \eqref{equ:cap-h1} 的截面为 \SI{0.332}{barn}。水的密度为 $\rho_{\ce{H_2O}} = \SI{1.00}{\gram\per\centi\meter\cubed}$，摩尔质量为 $M_{\ce{H_2O}} = \SI{18.015}{\gram\per\mol}$，而 \ce{{}^{1}H} 在 \ce{H} 中的质量分数为 $99.9\%$。故中子在水中 \ce{{}^{1} H} 上的俘获寿命为：
-\begin{equation}
-    \tau_{\ce{{}^{1}H}, \ce{H_2O}} = \frac{M_{\ce{H_2O}}}{2 \rho_{\ce{H_2O}} \omega_{\ce{{}^{1}H}} N_A} \frac{1}{\sigma v} = \SI{205.1}{\micro\second}
-\end{equation}
-
-在 \ce{LiCl} 水基液闪中，\ce{{}^{1}H} 的原子核数密度为：
-\begin{equation}
-    n_{\ce{{}^{1}H}, \ce{LiCl(aq)}} = n_{\ce{{}^{1}H}, \ce{H_2O}} \frac{\rho_{\ce{LiCl(aq)}}}{\rho_{\ce{H_2O}}} r_{\ce{H_2O}}
-\end{equation}
-
-\begin{equation}
-    \Rightarrow \tau_{\ce{{}^{1}H}, \ce{LiCl(aq)}} = \tau_{\ce{{}^{1}H}, \ce{H_2O}} \frac{\rho_{\ce{H_2O}}}{r_{\ce{H_2O}} \rho_{\ce{LiCl(aq)}}} = \qty{295.2}{\micro\second}
-\end{equation}
-
-\paragraph{\ce{{}^{6} Li}}
-
-中子与 \ce{{}^{6}Li} 发生非弹性散射，末态主要有两类：
-\begin{subequations}
-    \begin{align}
-        & n + \ce{{}^{6}Li} \to n + \ce{{}^{6}Li}^* \label{equ:cap-li6-1} \\
-        & n + \ce{{}^{6}Li} \to \ce{{}^{3}H} + \ce{{}^{4}He} \label{equ:cap-li6-2} \\
-    \end{align}
-\end{subequations}
-
-在中子与 \ce{{}^{6}Li} 的反应中，反应 \eqref{equ:cap-li6-2} 占多数，约 $98\%$。在 \eqref{equ:cap-li6-1} 中，末态核发生衰变：
-\begin{subequations}
-    \begin{align}
-        & \ce{{}^{6}Li}^* \to \ce{{}^{6}Li} + \gamma('s) \\
-        & \ce{{}^{6}Li}^* \to \ce{{}^{4}He} + n + p + \gamma('s)
-    \end{align}
-\end{subequations}
-
-\paragraph{\ce{{}^{7} Li}}
-\paragraph{\ce{{}^{35} Cl}}
-
-中子既可以在 \ce{{}^{35}Cl} 上俘获，也可以与其发生非弹性散射：
-\begin{subequations}
-    \begin{align}
-        & n + \ce{{}^{35}Cl} \to \ce{{}^{36}Cl}^* \\
-        & n + \ce{{}^{35}Cl} \to \ce{{}^{35-x+1}_{17-y}N} + x n + y p + \gamma('s) \label{equ:cap-cl35-121}
-    \end{align}
-\end{subequations}
-
-反应 \eqref{equ:cap-cl35-121} 末态放出若干核子，也有 $\alpha$ 粒子和退激 $\gamma$ 产生
-
-\paragraph{\ce{{}^{37} Cl}}
+\begin{figure}
+    \centering
+    \subfigure[中子发生非弹性散射的反应时间分布，在介质中，中子与各核素的平均反应时间相当，总平均时间为 \qty{4.93}{\nano\second}，与表 \ref{tab:t-inel} 中结果 \qty{7.75}{\nano\second} 相近]{
+        \includegraphics[width=0.45\linewidth]{figures/background/neutron-capture/tcap-inel.png}
+    }
+    \subfigure[中子发生非弹性散射的末态可见能量分布]{
+        \includegraphics[width=0.45\linewidth]{figures/background/neutron-capture/edep-inel.png}
+    }
+    \caption{经过 Geant4 探测器模拟，中子发生非弹性散射的反应时间和末态可见能量分布，中子与核素 \ce{{}^{6}Li}, \ce{{}^{7}Li}, \ce{{}^{16}O}, \ce{{}^{35}Cl}, \ce{{}^{37}Cl} 非弹性散射占非弹性散射总数的比例分别为 $1.1\%$, $12.2\%$, $49.1\%$, $28.7\%$, $8.4\%$，与表 \ref{tab:t-inel} 最后一列结果相近}
+    \label{fig:t-e-inel}
+\end{figure}
 
 \subsection{LAB}
 
@@ -644,6 +688,7 @@ The flux and xsec are shown in figure \ref{fig:atmos-e} and figure \ref{fig:atmo
 The integrated event rates are shown in table \ref{tab:atmos-rate}
 
 \begin{table}[!htb]
+    \centering
     \caption{Atmospheric neutrino event rates, where the exposure is \SI{20}{\kilo \tonne \cdot year}}
     \begin{tabular}{rrrrr}
         \hline
